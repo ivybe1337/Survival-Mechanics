@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Joshua Matthew Carter. Released under the MIT-0 license.
+Copyright (c) 2026 Joshua Matthew Carter. Released under the PolyForm Noncommercial License 1.0.0.
 Authors: Joshua Matthew Carter
 -/
 import LikelyAllowed.Predictive

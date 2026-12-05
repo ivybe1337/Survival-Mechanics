@@ -62,4 +62,4 @@ My ARC Prize 2026 entry for the ARC-AGI-2 track is the Kaggle notebook `netphant
 
 ## License
 
-The paper text and figures are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). The code in `lean/` and `receipts/` is licensed under MIT-0 (MIT No Attribution); see `LICENSE`.
+The paper text and figures are licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0); see `LICENSE-paper.md`. The code in `lean/` and `receipts/` is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0); see `LICENSE`. Noncommercial use, study and modification are welcome with credit. Commercial use requires a separate license from me.

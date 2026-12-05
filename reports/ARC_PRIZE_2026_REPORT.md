@@ -187,7 +187,7 @@ Everything referenced here is in this repository under `docs/arc/data/`, and the
 | `arc3_public25_dcie.json`, `arc3_public25_fate3.json` | Offline scorecards on the 25 public ARC-AGI-3 games |
 | `logs/*.log` | Run logs of every notebook named in this report |
 
-The notebooks are on Kaggle under `netphantom17`: `fate-ssm-final` (ARC-AGI-2), `ssm-farseer-arc3-official-gateway-runner` (the ARC-AGI-3 submission), `dcie-ssm-arc3-eval`, `ssm-farseer-v3-arc3` and `fate3-egrwi-public25-rtx6000-research`. The ARC submission code and this report are released under CC BY 4.0, as the ARC Prize rules require; the code is in the public repositories [FATE-ARC-AGI-2](https://github.com/ivybe1337/FATE-ARC-AGI-2) and [DCIE-ARC-AGI-3](https://github.com/ivybe1337/DCIE-ARC-AGI-3). The theory paper is CC BY-SA 4.0 and its proof code MIT-0. The generator, the ARC-AGI-3 framework and the model weights belong to their authors and keep their own licences.
+The notebooks are on Kaggle under `netphantom17`: `fate-ssm-final` (ARC-AGI-2), `ssm-farseer-arc3-official-gateway-runner` (the ARC-AGI-3 submission), `dcie-ssm-arc3-eval`, `ssm-farseer-v3-arc3` and `fate3-egrwi-public25-rtx6000-research`. The ARC submission code and this report are released under CC BY 4.0, as the ARC Prize rules require; the code is in the public repositories [FATE-ARC-AGI-2](https://github.com/ivybe1337/FATE-ARC-AGI-2) and [DCIE-ARC-AGI-3](https://github.com/ivybe1337/DCIE-ARC-AGI-3). The theory paper is CC BY-NC 4.0 and its proof code PolyForm Noncommercial 1.0.0. The generator, the ARC-AGI-3 framework and the model weights belong to their authors and keep their own licences.
 
 ## 9. Conclusion
 
