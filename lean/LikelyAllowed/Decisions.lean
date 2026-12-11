@@ -47,14 +47,15 @@ theorem argmax_eq_of_stat [Preorder β] (V : List α → Bool) (s : List α → 
   have e1 : r h = r h' := funext fun e => by rw [hr, hr, hhh]
   rw [feasible_eq_of_resEquiv (hs h h' hhh), e1]
 
-/-- Paper Prop 6.1(c): the `n`-step value of a policy `π`, with `⊥` (`none`) at
-dead histories: `V⁰ = 0`, `V^{n+1}(h) = r(h, π h) + Vⁿ(h π(h))` if `A(h) ≠ ∅`, and `⊥` otherwise. -/
+/-- Paper Prop 6.1(c): the `n`-step value of a policy `π`, with `⊥` (`none`) as soon as the
+policy makes a move that leaves no admissible continuation: `V⁰ = 0` (no terminal reward),
+`V^{n+1}(h) = r(h, π h) + Vⁿ(h π(h))` if `π h ∈ A(h)`, and `⊥` otherwise. -/
 noncomputable def policyValue (V : List α → Bool) (π : List α → α) (r : List α → α → ℝ) :
     ℕ → List α → Option ℝ
   | 0, _ => some 0
   | n + 1, h =>
     open Classical in
-    if (feasible V h).Nonempty then
+    if π h ∈ feasible V h then
       (policyValue V π r n (h ++ [π h])).map (fun v => r h (π h) + v)
     else none
 
@@ -76,11 +77,17 @@ theorem policyValue_eq_of_stat (V : List α → Bool) (s : List α → S)
     have hr' : r h (π h) = r h' (π h') := by rw [hπ', hr, hr, hhh]
     have hnext := ih (hsr h h' (π h) hhh)
     simp only [policyValue, hr', ← hπ', hnext]
-    by_cases hne : (feasible V h).Nonempty
-    · have hne' : (feasible V h').Nonempty := hA ▸ hne
-      simp only [hne, hne', ↓reduceIte]
-    · have hne' : ¬ (feasible V h').Nonempty := hA ▸ hne
-      simp only [hne, hne', ↓reduceIte]
+    by_cases hm : π h ∈ feasible V h
+    · have hm' : π h' ∈ feasible V h' := by rw [← hπ', ← hA]; exact hm
+      simp only [hm, ↓reduceIte]
+      split
+      · rfl
+      · contradiction
+    · have hm' : π h' ∉ feasible V h' := fun hc => hm (by rw [hπ', hA]; exact hc)
+      simp only [hm, ↓reduceIte]
+      split
+      · contradiction
+      · rfl
 
 end Abstract
 

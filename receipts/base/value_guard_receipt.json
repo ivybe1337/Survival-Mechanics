@@ -1,0 +1,69 @@
+{
+  "receipt_H2_value_guard_6_1c": {
+    "all_checks_pass": true,
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "empty_feasible_set": {
+      "A_of_bb": [],
+      "empty_feasible_pass": true,
+      "values": {
+        "always_a": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "always_b": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "eps_parity": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kappa_greedy_b": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "guard": "v^{n+1}(h) is bottom unless pi(h) is in A(h)",
+    "invariance": {
+      "examples": [],
+      "invariance_violations": 0,
+      "pairs_checked": 8652,
+      "pairs_with_bottom_value": 5802
+    },
+    "regression_at_b": {
+      "A_of_b": [
+        "a"
+      ],
+      "always_a_new_v1": 3,
+      "always_b_new_v1": null,
+      "always_b_old_v1": 2,
+      "regression_pass": true
+    },
+    "survival_rule": "trace survives iff substring 'bb' never occurs",
+    "zero_horizon": {
+      "histories_checked": 252,
+      "zero_horizon_violations": 0
+    }
+  },
+  "receipt_sha256_without_hash_field": "b20c3110e43111bc37701fdd2deab5006113b31bfaca7aad1e815628498bce49"
+}

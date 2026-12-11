@@ -125,7 +125,7 @@ footer pre{font:12px/1.5 var(--mono);background:var(--bg2);border:1px solid var(
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Joshua Matthew Carter · 2026 · Survival Mechanics</div>
   <h1>Likely <span class="and">and</span> Allowed</h1>
-  <p class="lede">Give a forecaster the exact probability law of a process, then ask what happens next given that the future must obey a rule. If it ignores which futures the rule still allows, it can be forced to be wrong by nearly as much as any forecaster can be. <em>Knowing what is likely is not knowing what is allowed.</em></p>
+  <p class="lede">Give a forecaster the exact probability law of a process, then ask what happens next given that the future must obey a rule. If it ignores which futures the rule still allows, it can be forced to be wrong by as much as any forecaster can be. <em>Knowing what is likely is not knowing what is allowed.</em></p>
   <div class="cta">
     <a class="btn primary" href="paper.html">Read the paper</a>
     <a class="btn" href="#play">Run the simulator</a>
@@ -202,7 +202,7 @@ footer pre{font:12px/1.5 var(--mono);background:var(--bg2);border:1px solid var(
   <div class="eyebrow">Results</div>
   <h2>What the paper proves</h2>
   <div class="cards">
-    <div class="card"><div class="tag">Theorem 5.4</div><h4>The joint state is exact</h4><p>Every survival probability and survival-conditioned forecast depends only on J. Under full support, those forecasts recover J.</p></div>
+    <div class="card"><div class="tag">Theorem 5.4</div><h4>The joint state is exact</h4><p>Every survival probability and survival-conditioned forecast depends only on J. Under full support, the ordinary forecast together with those survival reports recovers J.</p></div>
     <div class="card"><div class="tag">Proposition 5.10</div><h4>The horizon is sharp</h4><p>Recovery happens by horizon max(k − 2, m − 1), and no shorter horizon works in general, even with full support.</p></div>
     <div class="card"><div class="tag">Theorem 5.13</div><h4>It survives noise</h4><p>Forecasts that agree within a margin pin down κ exactly and ε to within an observability bound. Counterexamples show neither condition can go.</p></div>
     <div class="card"><div class="tag">Propositions 5.7 · 5.11</div><h4>Forgetting costs up to 1 − 1/d</h4><p>A forecaster with the exact law that ignores one coordinate can be forced to that error on d symbols, the worst case for any forecaster.</p></div>
@@ -268,7 +268,7 @@ footer pre{font:12px/1.5 var(--mono);background:var(--bg2);border:1px solid var(
   <div class="grid2">
     <div>
       <div style="color:var(--fg);font-weight:600">Likely and Allowed: The Joint State of Prediction and Admissibility</div>
-      <div>Joshua Matthew Carter · Independent researcher · Version 1.0, November 2026</div>
+      <div>Joshua Matthew Carter · Independent researcher · Version 1.1, December 2026</div>
       <p>Paper text and figures: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Code: <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.<br><a href="paper.html">Paper</a> · <a href="Likely_and_Allowed.pdf">PDF</a> · <a href="https://github.com/ivybe1337/survival-mechanics">Repository</a></p>
     </div>
     <div>
@@ -386,7 +386,7 @@ const checks=[
 document.getElementById("runChecks").onclick=async()=>{const ul=document.getElementById("checks");ul.innerHTML="";for(const [name,f] of checks){const li=document.createElement("li");li.innerHTML=`<span class="st wait">…</span><span>${name}</span><span class="d"></span>`;ul.appendChild(li);await new Promise(r=>setTimeout(r,20));const t0=performance.now();let ok,det;try{[ok,det]=f()}catch(e){ok=false;det=String(e)}li.children[0].className="st "+(ok?"pass":"fail");li.children[0].textContent=ok?"✓":"✗";li.children[2].textContent=det+` · ${Math.round(performance.now()-t0)} ms`}};
 
 /* ---------- layer 2: Python receipts via Pyodide ---------- */
-const RECEIPTS=[["base/proof_calculations.py","base/la_synthetic_receipt.json","base"],["base/sperner_receipt.py","base/sperner_receipt.json","base"],["base/lipschitz_receipt.py","base/lipschitz_receipt.json","base"],["base/presentation_receipt.py","base/presentation_receipt.json","base"],["base/mixed_objective_receipt.py","base/mixed_objective_receipt.json","base"],["base/value_function_receipt.py","base/value_function_receipt.json","base"],["base/nfa_noncanonicity_receipt.py","base/nfa_noncanonicity_receipt.json","base"],["r1_joint_state.py","r1_joint_state.json","."],["r3_approximate_value.py","r3_approximate_value.json","."],["r4_certificate_dimension.py","r4_certificate_dimension.json","."],["r5_presentations.py","r5_presentations.json","."],["r6_feasible_sets_and_hmm.py","r6_feasible_sets_and_hmm.json","."],["r7_visited_futures.py","r7_visited_futures.json","."]];
+const RECEIPTS=[["base/proof_calculations.py","base/la_synthetic_receipt.json","base"],["base/sperner_receipt.py","base/sperner_receipt.json","base"],["base/lipschitz_receipt.py","base/lipschitz_receipt.json","base"],["base/presentation_receipt.py","base/presentation_receipt.json","base"],["base/mixed_objective_receipt.py","base/mixed_objective_receipt.json","base"],["base/value_function_receipt.py","base/value_function_receipt.json","base"],["base/value_guard_receipt.py","base/value_guard_receipt.json","base"],["base/nfa_noncanonicity_receipt.py","base/nfa_noncanonicity_receipt.json","base"],["r1_joint_state.py","r1_joint_state.json","."],["r3_approximate_value.py","r3_approximate_value.json","."],["r4_certificate_dimension.py","r4_certificate_dimension.json","."],["r5_presentations.py","r5_presentations.json","."],["r6_feasible_sets_and_hmm.py","r6_feasible_sets_and_hmm.json","."],["r7_visited_futures.py","r7_visited_futures.json","."]];
 const R2=["r2_survival_conditioned.py","r2_survival_conditioned.json","."];
 document.getElementById("runPy").onclick=async e=>{
   const btn=e.target;btn.disabled=true;const ul=document.getElementById("pyList");ul.innerHTML="";

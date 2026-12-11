@@ -43,6 +43,12 @@
       "receipt": "base/value_function_receipt.json",
       "sha256": "5ec829df595a1a5e75acf37899320cd3edd71f8c12fd864851fb61f460a8e097"
     },
+    "base/value_guard_receipt.py": {
+      "all_checks_pass": true,
+      "exit_code": 0,
+      "receipt": "base/value_guard_receipt.json",
+      "sha256": "b20c3110e43111bc37701fdd2deab5006113b31bfaca7aad1e815628498bce49"
+    },
     "r1_joint_state.py": {
       "all_checks_pass": true,
       "exit_code": 0,

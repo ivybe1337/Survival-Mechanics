@@ -16,6 +16,7 @@ JOBS = [
     ("base/presentation_receipt.py", "base/presentation_receipt.json", "base"),
     ("base/mixed_objective_receipt.py", "base/mixed_objective_receipt.json", "base"),
     ("base/value_function_receipt.py", "base/value_function_receipt.json", "base"),
+    ("base/value_guard_receipt.py", "base/value_guard_receipt.json", "base"),
     ("base/nfa_noncanonicity_receipt.py", "base/nfa_noncanonicity_receipt.json", "base"),
     ("r1_joint_state.py", "r1_joint_state.json", "."),
     ("r2_survival_conditioned.py", "r2_survival_conditioned.json", "."),
