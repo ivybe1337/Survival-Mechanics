@@ -40,6 +40,8 @@ lake build             # checks every proof
 lake env lean LikelyAllowed/Audit.lean   # prints the axioms used by each main theorem
 ```
 
-Built with `lake build`: 1,964 jobs, no errors, no warnings. `Audit.lean` prints the axioms of 159 theorems. The development contains no `sorry`, no `native_decide`, and no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`.
+Built with `lake build`: 1965 jobs, no errors, no warnings. `Audit.lean` prints the axioms of 165 theorems. The development contains no `sorry`, no `native_decide`, and no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`.
 
 Toolchain: `leanprover/lean4:v4.35.0-rc3`, Mathlib `v4.35.0-rc3`.
+
+`bash check_audit.sh` reruns the build and the audit, and fails if a theorem listed in `Audit.lean` is missing from the output or uses any other axiom.

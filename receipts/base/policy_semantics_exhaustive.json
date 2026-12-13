@@ -1,0 +1,21 @@
+{
+  "accept_masks": 8,
+  "all_checks_pass": true,
+  "alphabet_size": 2,
+  "bottom_values": 170352,
+  "checks": 839808,
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "labeled_transition_tables": 729,
+  "nonaccepting_but_extendible_values": 179568,
+  "policies_per_table": 8,
+  "receipt_sha256_without_hash_field": "4ba4f7b7a6fb35186bb39e475afb9a1e2f6f2ae8c7220216c0f692ad62da0292",
+  "states": 3,
+  "violations": []
+}

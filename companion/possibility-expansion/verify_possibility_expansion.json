@@ -1,0 +1,63 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "cor_4_2_odds": {
+      "pass": true
+    },
+    "cor_7_2_threshold": {
+      "pass": true
+    },
+    "ex_3_2": {
+      "pass": true
+    },
+    "ex_3_6": {
+      "pass": true
+    },
+    "ex_5_3": {
+      "pass": true
+    },
+    "ex_6_3_two_cycle": {
+      "pass": true
+    },
+    "ex_6_4": {
+      "pass": true
+    },
+    "prop_4_3_kl_support": {
+      "pass": true
+    },
+    "sec_10_projected_commutator": {
+      "pass": true
+    },
+    "sec_10_quaternion_holonomy": {
+      "pass": true
+    },
+    "sec_4_2_delta_identities": {
+      "pass": true
+    },
+    "table_4_3": {
+      "pass": true
+    },
+    "thm_4_1_displacement": {
+      "detail": {
+        "pairs": 47937
+      },
+      "pass": true
+    },
+    "thm_4_4_signed_turnover": {
+      "detail": {
+        "pairs": 47937
+      },
+      "pass": true
+    },
+    "thm_5_1_minimax": {
+      "pass": true
+    },
+    "thm_8_1_two_boundary": {
+      "detail": {
+        "cases": 300
+      },
+      "pass": true
+    }
+  },
+  "receipt_sha256_without_hash_field": "77b653b652af9455e519dfeaa7594c29a039642a186a4b455f1a4d54a5db5724"
+}

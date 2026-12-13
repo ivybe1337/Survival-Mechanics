@@ -17,6 +17,7 @@ Checks:
      conditioned (Doob-transformed) forecast, checked exactly.
 """
 from fractions import Fraction as F
+from functools import lru_cache
 
 from la_core import (AVOID_BB, DFA, HMM, Checks, dfa_avoid, iid, parity_bernoulli, partition, words,
                       write_receipt)
@@ -26,7 +27,7 @@ C = Checks()
 out = {}
 
 
-def S_Q(P, D, h, n):
+def S_Q_enum(P, D, h, n):
     """Exact S_n(h) and Q_n(.|h) (dict over Sigma^n) for monotone DFA semantics D."""
     if P.p(h) == 0:
         return None
@@ -43,6 +44,49 @@ def S_Q(P, D, h, n):
     if tot == 0:
         return (F(0), None)
     return (tot, tuple(sorted((z, m / tot) for z, m in mass.items())))
+
+
+def S_Q(P, D, h, n):
+    """Exact word law via shared-prefix propagation; D must be monotone."""
+    u = P.future(h)
+    if u is None:
+        return None
+    q = D.run(h)
+    mass = {}
+    def visit(v, q, z, depth):
+        if q not in D.accept or not any(v):
+            return
+        if depth == n:
+            mass[z] = sum(v)
+            return
+        for e in P.alphabet:
+            q1 = D.delta[q, e]
+            if q1 in D.accept:
+                visit(P.vec_after(e, v), q1, z+e, depth+1)
+    visit(u, q, "", 0)
+    total = sum(mass.values(), F(0))
+    return (total, tuple(sorted((z, m/total) for z,m in mass.items())) if total else None)
+
+
+@lru_cache(maxsize=None)
+def tail_mass(P, D, i, q, n):
+    """Backward exact HMM x DFA product; terminal acceptance at depth n."""
+    if n == 0:
+        return F(q in D.accept)
+    return sum((P.T[e][i][j] * tail_mass(P,D,j,D.delta[q,e],n-1)
+                for e in P.alphabet for j in range(P.m)), F(0))
+
+
+def aggregate(P,D,h,n):
+    """Survival mass and, for n>=1, unnormalized first-a mass."""
+    u = P.future(h)
+    assert u is not None
+    q = D.run(h)
+    total = sum((u[i] * tail_mass(P,D,i,q,n) for i in range(P.m)), F(0))
+    first = None if n == 0 else sum(
+        (u[i] * P.T["a"][i][j] * tail_mass(P,D,j,D.delta[q,"a"],n-1)
+         for i in range(P.m) for j in range(P.m)), F(0))
+    return total, first
 
 
 def monotone_ok(D, max_len=8):
@@ -67,6 +111,22 @@ three_state = HMM(ALPH, [F(1, 2), F(1, 3), F(1, 6)], {  # full-support, 3-state,
 avoid_aab = dfa_avoid("aab")
 cases = {"parity_9_10|avoid_bb": (parity, AVOID_BB), "three_state|avoid_aab": (three_state, avoid_aab),
          "parity_9_10|avoid_aab": (parity, avoid_aab)}
+
+# Independent literal enumeration checks both faster paths on small instances.
+crosschecks = 0
+for P,D in cases.values():
+    for h in words(ALPH, 3):
+        for n in range(5):
+            ref = S_Q_enum(P,D,h,n)
+            assert S_Q(P,D,h,n) == ref
+            total, first = aggregate(P,D,h,n)
+            assert total == ref[0]
+            if n:
+                expected = F(0) if ref[1] is None else total * sum(
+                    (m for z,m in ref[1] if z.startswith("a")), F(0))
+                assert first == expected
+            crosschecks += 1
+C.check("optimized_paths_match_literal_enumeration", True, {"cases":crosschecks})
 
 HL, NMAX = 8, 6
 for name, (P, D) in cases.items():
@@ -135,7 +195,7 @@ for k in range(0, 5):
     h = "a" * k
     wA = F(1, 1) / (1 + F(1, 2 ** k))            # posterior weight of the safe regime after a^k
     for n in range(0, 15):
-        S = S_Q(regime, AVOID_BB, h, n)[0]
+        S = aggregate(regime, AVOID_BB, h, n)[0]
         # bb-free continuations of a^k of length n: words of length n avoiding bb (k>=1 or k=0 same)
         closed = wA + (1 - wA) * F(fib[n + 2], 2 ** n)
         if S != closed:
@@ -161,12 +221,12 @@ out["infinite_horizon_regime"] = detail
 fair = iid(F(1, 2))
 yag = True
 for n in range(1, 25):
-    S, Q = S_Q(fair, AVOID_BB, "", n)
-    first_a = sum(m for z, m in Q if z[0] == "a")
+    S, first_mass = aggregate(fair, AVOID_BB, "", n)
+    first_a = first_mass / S
     if S != F(fib[n + 2], 2 ** n) or first_a != F(fib[n + 1], fib[n + 2]):
         yag = False
-    Sb, Qb = S_Q(fair, AVOID_BB, "b", n)
-    if sum(m for z, m in Qb if z[0] == "a") != 1:
+    Sb, first_b = aggregate(fair, AVOID_BB, "b", n)
+    if first_b / Sb != 1:
         yag = False
 C.check("yaglom_first_symbol_law_F(n+1)/F(n+2)", yag)
 # consecutive Fibonacci ratios converge to 1/phi; check the sandwich |F(n+1)/F(n+2) - 1/phi| < 1/F(n+2)^2 exactly

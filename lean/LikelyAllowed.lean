@@ -14,12 +14,13 @@ import LikelyAllowed.Certificates
 import LikelyAllowed.Nondet
 import LikelyAllowed.Succinct
 import LikelyAllowed.Support
+import LikelyAllowed.KilledSeries
 
 /-!
 # Likely and Allowed
 
 Machine-checked proofs for *Likely and Allowed: The Joint State of Prediction and Admissibility*
-(Joshua Matthew Carter, v1.0, November 2026).
+(Joshua Matthew Carter, v1.1, December 2026).
 
 Vocabulary, as in the paper: an *admissibility rule* is `V : List α → Bool`; the *residual set*
 `resSet V h` is `R_V(h) = {z | V (h ++ z) = true}`; the *residual state* `κ` is the class of `h`

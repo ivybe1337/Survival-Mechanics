@@ -174,3 +174,11 @@ open LikelyAllowed
 #print axioms LikelyAllowed.Process.condLaw_marginal_combineS
 
 -- Admissibility inference (paper admissibility.tex)
+
+-- Proposition 5.12 report equivalence and the Proposition 6.1(c) guard
+#print axioms LikelyAllowed.policyValue_succ_none_of_not_feasible
+#print axioms LikelyAllowed.policyValue_succ_of_feasible
+#print axioms LikelyAllowed.Process.killedSeries_nonneg
+#print axioms LikelyAllowed.Process.killedSeries_le_survProb
+#print axioms LikelyAllowed.Process.killedSeries_eq_surv_mul_cond
+#print axioms LikelyAllowed.Process.killedSeries_eq_iff_reports

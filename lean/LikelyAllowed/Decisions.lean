@@ -59,6 +59,22 @@ noncomputable def policyValue (V : List α → Bool) (π : List α → α) (r : 
       (policyValue V π r n (h ++ [π h])).map (fun v => r h (π h) + v)
     else none
 
+/-- An infeasible selected move fails even at the last step. -/
+theorem policyValue_succ_none_of_not_feasible (V : List α → Bool) (π : List α → α)
+    (r : List α → α → ℝ) (n : ℕ) (h : List α)
+    (hm : π h ∉ feasible V h) : policyValue V π r (n + 1) h = none := by
+  classical
+  simp [policyValue, hm]
+
+/-- A feasible selected move has exactly the specified recursive value. -/
+theorem policyValue_succ_of_feasible (V : List α → Bool) (π : List α → α)
+    (r : List α → α → ℝ) (n : ℕ) (h : List α)
+    (hm : π h ∈ feasible V h) :
+    policyValue V π r (n + 1) h =
+      (policyValue V π r n (h ++ [π h])).map (fun v => r h (π h) + v) := by
+  classical
+  simp [policyValue, hm]
+
 /-- Paper Prop 6.1(c) (T17a, T18), abstract form. Let `s` be a right-congruent
 statistic refining `κ`, and let the policy and reward factor through `s`. Then `s(h) = s(h') ⇒
 Vⁿ(h) = Vⁿ(h')` for all `n`. (No feasibility hypothesis on `π` is needed for this invariance.) -/

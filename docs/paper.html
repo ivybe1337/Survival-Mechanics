@@ -219,9 +219,9 @@ within a bound set by an observability constant, and I give
 counterexamples showing that neither constant can be dropped. The same
 state gives value bounds for planning, tight bounds on certificate bases
 for search by elimination, and a sharp map of when the canonical machine
-is canonical. The core theorems are machine-checked in Lean 4 (159
-theorems, standard axioms only), and every finite claim is reproduced in
-exact arithmetic.</p>
+is canonical. The core theorems are machine-checked in Lean 4 (165
+theorems, standard axioms only), and exact-arithmetic receipts check
+every stated finite instance.</p>
 <hr />
 <h1 id="introduction">1. Introduction</h1>
 <p>A model can predict the next word perfectly and still write code that
@@ -1989,6 +1989,15 @@ class="math inline">\(P_{\Lambda}(b)=1/3\)</span> and <span
 class="math inline">\(P_a(b)=1/6\)</span>. Their predictive states, and
 hence their joint states, differ. This proves strictness with positive
 survival at every finite horizon. ◻</p>
+<p>The quotient here is indexed by the reporting task. It does not
+assert that the killed series determines an arbitrary reward,
+intervention, or control objective. In particular, survival-only
+minimality must not be interpreted as a universal requirement for both
+coordinates of <span class="math inline">\(J\)</span>; a task may
+require a strictly coarser statistic. The result concerns fixed declared
+<span class="math inline">\(V\)</span> and <span
+class="math inline">\(p\)</span>, not a rule that changes as a
+consequence of the forecaster’s own output.</p>
 <p>The killed series is a weighted future language, in the setting of
 weighted automata and Hankel realizations [16, 28]. I use <span
 class="math inline">\(J\)</span> when ordinary forecasts are among the
@@ -2311,6 +2320,49 @@ class="math inline">\(r=0\)</span> otherwise, has different maximizers
 at the two. Sufficiency of a statistic for every reward that factors
 through it is close to a tautology, and I state (b) and (c) for
 completeness.</p>
+<p><strong>Proposition 6.1a</strong> (Exact semantics of the guarded
+policy value). Let <span class="math inline">\(h_0=h\)</span>, <span
+class="math inline">\(e_i=\pi(h_i)\)</span> and <span
+class="math inline">\(h_{i+1}=h_ie_i\)</span> denote the trace obtained
+by following a total policy, whether or not its moves are feasible. For
+<span class="math inline">\(n\ge1\)</span>, <span
+class="math display">\[v^n(h)\ne\bot\quad\Longleftrightarrow\quad
+R_V(h_n)\ne\varnothing.\]</span> In that case <span
+class="math inline">\(v^n(h)=\sum_{i=0}^{n-1}r(h_i,e_i)\)</span>. For
+monotone <span class="math inline">\(V\)</span>, the condition is
+equivalent to <span class="math inline">\(V(h_n)=1\)</span>. For
+nonmonotone <span class="math inline">\(V\)</span>, it is extendibility,
+not acceptance at the horizon. The zero-horizon value remains <span
+class="math inline">\(0\)</span>, including at dead histories, by
+convention.</p>
+<p><em>Proof.</em> Unfolding the guarded recursion gives a finite value
+exactly when <span class="math inline">\(R_V(h_i)\ne\varnothing\)</span>
+for every <span class="math inline">\(1\le i\le n\)</span>, and then
+yields the displayed sum by induction. If <span
+class="math inline">\(R_V(h_n)\)</span> contains a suffix <span
+class="math inline">\(z\)</span>, then for every earlier <span
+class="math inline">\(h_i\)</span> the intervening suffix <span
+class="math inline">\(e_i\cdots e_{n-1}z\)</span> witnesses
+nonemptiness. The converse includes <span
+class="math inline">\(i=n\)</span>. Under monotonicity, nonempty
+residual implies acceptance of the empty suffix, and acceptance itself
+witnesses nonemptiness. This proves the claim. ◻</p>
+<p>This is a finite-trace viability statement, not a guarantee that the
+policy reaches an accepting terminal state or survives forever. For
+instance, a rule admitting only the empty word and <span
+class="math inline">\(a\)</span> allows the first move <span
+class="math inline">\(a\)</span> but no infinite continuation. For a
+terminal-acceptance objective use the base case <span
+class="math inline">\(v^0(h)=0\)</span> if <span
+class="math inline">\(V(h)=1\)</span> and <span
+class="math inline">\(\bot\)</span> otherwise; the same invariance
+argument applies because <span class="math inline">\(V(h)\)</span> is
+determined by the residual. Receipt H3 independently compares the
+guarded recurrence with an end-residual oracle over all 729 labeled
+complete binary transition tables on three states, all eight accepting
+sets, all eight deterministic state policies, all three initial states,
+and horizons zero through five (839,808 checks). No monotonicity or
+minimality of the automaton is imposed.</p>
 <h2 id="bounded-lookahead">6.2 Bounded lookahead</h2>
 <p>A controller that can only look <span
 class="math inline">\(d\)</span> steps ahead certifies feasibility with
@@ -3809,6 +3861,15 @@ class="math inline">\(\bot\)</span></td>
 </tr>
 <tr class="odd">
 <td
+style="text-align: left;"><code>base/policy_semantics_exhaustive.py</code>
+(H3)</td>
+<td style="text-align: left;">6.1a</td>
+<td style="text-align: left;">839,808 exact comparisons against an
+independent end-residual oracle on three-state binary DFAs; zero
+violations</td>
+</tr>
+<tr class="even">
+<td
 style="text-align: left;"><code>base/nfa_noncanonicity_receipt.py</code>
 (I)</td>
 <td style="text-align: left;">8.5</td>
@@ -3816,7 +3877,7 @@ style="text-align: left;"><code>base/nfa_noncanonicity_receipt.py</code>
 decision, the <span class="math inline">\(328\)</span>/<span
 class="math inline">\(164\)</span> census</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>r8_extensions.py</code></td>
 <td style="text-align: left;">4.4–4.5, 5.10–5.14, symmetric 6.4,
 9.4–9.8</td>
@@ -3849,10 +3910,11 @@ class="math inline">\(S_n\)</span>. The exclusion formulation of Section
 2.5 and the support interface of Theorem 9.2 and Proposition 9.3 are
 proved in the text and have finite checks in
 <code>verify_exclusion_interface.py</code>; they are not in this Lean
-table. Proposition 4.4, Theorem 4.5, Propositions 5.10–5.12, Theorem
-5.13, Example 5.14, Propositions 9.4–9.5, Theorem 9.6, Proposition 9.7,
-and Remark 9.8 are also outside the Lean coverage; their text proofs and
-finite checks are separate.</p>
+table. Proposition 4.4, Theorem 4.5, Propositions 5.10 and 5.11, the
+strictness half of Proposition 5.12, Theorem 5.13, Example 5.14,
+Propositions 9.4–9.5, Theorem 9.6, Proposition 9.7, and Remark 9.8 are
+also outside the Lean coverage; their text proofs and finite checks are
+separate.</p>
 <p>The table lists, for each formalized result, the file and the main
 Lean names; <code>LEAN_MAP.md</code> in the project gives every name and
 notes where the Lean statement is a slight variant (for instance,
@@ -3960,18 +4022,27 @@ style="text-align: left;"><code>Process.forecasts_eq_iff_jpEquiv</code>,
 <code>Process.blind_agree</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">5.12</td>
+<td style="text-align: left;"><code>KilledSeries</code></td>
+<td
+style="text-align: left;"><code>Process.killedSeries_eq_surv_mul_cond</code>,
+<code>Process.killedSeries_eq_iff_reports</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">6.1</td>
 <td style="text-align: left;"><code>Decisions</code></td>
 <td style="text-align: left;"><code>feasible_eq_of_resEquiv</code>,
 <code>Process.argmax_eq_of_jEquiv</code>,
-<code>Process.policyValue_eq_of_jEquiv</code></td>
+<code>Process.policyValue_eq_of_jEquiv</code>,
+<code>policyValue_succ_of_feasible</code>,
+<code>policyValue_succ_none_of_not_feasible</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">6.2</td>
 <td style="text-align: left;"><code>Lookahead</code></td>
 <td style="text-align: left;"><code>card_lookA_symmDiff_le</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">6.3</td>
 <td style="text-align: left;"><code>Planning</code></td>
 <td style="text-align: left;"><code>abs_planValue_sub_le</code>,
@@ -3979,7 +4050,7 @@ style="text-align: left;"><code>Process.forecasts_eq_iff_jpEquiv</code>,
 <code>Process.abs_planValue_sub_le_of_eps</code>,
 <code>countdown_gap</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">7.1, 7.3</td>
 <td style="text-align: left;"><code>Certificates</code></td>
 <td
@@ -3987,7 +4058,7 @@ style="text-align: left;"><code>mem_iff_no_minNonMember_subset</code>,
 <code>card_minNonMembers_le_sperner</code>,
 <code>sperner_tight_of_pos</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">7.4, 7.5</td>
 <td style="text-align: left;"><code>Certificates</code></td>
 <td style="text-align: left;"><code>shatters_iff_mem</code>,
@@ -3995,20 +4066,20 @@ style="text-align: left;"><code>mem_iff_no_minNonMember_subset</code>,
 <code>card_le_sum_choose</code>,
 <code>dim_bound_tight_of_pos</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">8.2, 8.3, 8.4</td>
 <td style="text-align: left;"><code>Nondet</code></td>
 <td style="text-align: left;"><code>UPres.isExact_iff_accepts</code>,
 <code>UPres.IsExact.card_quotient_le</code>,
 <code>UPres.IsExact.card_ge_of_fooling</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">8.5</td>
 <td style="text-align: left;"><code>Nondet</code></td>
 <td style="text-align: left;"><code>noBB_min_universal_size</code>,
 <code>Qalt_exact</code>, <code>Qκ_not_iso_Qalt</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">8.6</td>
 <td style="text-align: left;"><code>Succinct</code></td>
 <td style="text-align: left;"><code>Vn_index</code>,

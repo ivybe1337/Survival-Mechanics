@@ -161,6 +161,12 @@
     "monotone_semantics[three_state|avoid_aab]": {
       "pass": true
     },
+    "optimized_paths_match_literal_enumeration": {
+      "detail": {
+        "cases": 225
+      },
+      "pass": true
+    },
     "regime_S_n_closed_form": {
       "pass": true
     },
@@ -242,7 +248,7 @@
     "J_classes_observed": 6,
     "sigma_classes_observed": 6
   },
-  "receipt_sha256_without_hash_field": "289a58b1cc475c634f2160fa0e28cdcfd1b3e1929eed30fcd50b7794a7c454c0",
+  "receipt_sha256_without_hash_field": "4ba612116194dcb22249df782332e4704b99b560a1b495f9faa713fe351dfd4f",
   "separation": {
     "eps_blind_rho=1/10": {
       "S1(a)": "1",

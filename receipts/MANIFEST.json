@@ -19,6 +19,12 @@
       "receipt": "base/nfa_noncanonicity_receipt.json",
       "sha256": "71ac4a47bbc00e85f327b92a1d0c83d4d09e44d609d1f4bcd4ec448bba1df45f"
     },
+    "base/policy_semantics_exhaustive.py": {
+      "all_checks_pass": true,
+      "exit_code": 0,
+      "receipt": "base/policy_semantics_exhaustive.json",
+      "sha256": "4ba4f7b7a6fb35186bb39e475afb9a1e2f6f2ae8c7220216c0f692ad62da0292"
+    },
     "base/presentation_receipt.py": {
       "all_checks_pass": true,
       "exit_code": 0,
@@ -59,7 +65,7 @@
       "all_checks_pass": true,
       "exit_code": 0,
       "receipt": "r2_survival_conditioned.json",
-      "sha256": "289a58b1cc475c634f2160fa0e28cdcfd1b3e1929eed30fcd50b7794a7c454c0"
+      "sha256": "4ba612116194dcb22249df782332e4704b99b560a1b495f9faa713fe351dfd4f"
     },
     "r3_approximate_value.py": {
       "all_checks_pass": true,
