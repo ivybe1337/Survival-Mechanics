@@ -2,7 +2,7 @@
 
 Machine-checked proofs for *Likely and Allowed: The Joint State of Prediction and Admissibility* (Joshua Matthew Carter, v1.0, November 2026).
 
-The names follow the paper: `V : List α → Bool` is an admissibility rule, `resSet V h` is the residual set `R_V(h)`, the classes of `ResEquiv V` are the residual states `κ`, `AdmMonotone V` says death is absorbing, and `Process.survProb` is the survival probability `S_n`.
+The names follow the paper: `V : List α → Bool` is an admissibility rule, `resSet V h` is the residual set $R_V(h)$, the classes of `ResEquiv V` are the residual states $\kappa$, `AdmMonotone V` says death is absorbing, and `Process.survProb` is the survival probability $S_n$.
 
 `LEAN_MAP.md` lists, for each result in the paper, the Lean file and theorem names, and notes where a Lean statement is a slight variant of the printed one.
 
