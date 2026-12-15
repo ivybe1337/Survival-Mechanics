@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Joshua Matthew Carter" />
+  <title>Survival Mechanics Research Library</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="papers/research.css" />
+</head>
+<body>
+<nav class="release-nav"><a href="index.html">Survival Mechanics</a><a href="research.html">Research library</a><a href="https://github.com/ivybe1337/Possibility-Mechanics">Repository</a></nav>
+<header id="title-block-header">
+<h1 class="title">Survival Mechanics Research Library</h1>
+<p class="subtitle">Prediction, admissibility, and evolving
+possibility</p>
+<p class="author">Joshua Matthew Carter</p>
+<p class="date">14 December 2026 — staged research revision</p>
+</header>
+<h1 id="research-library">Research library</h1>
+<p>The foundational result distinguishes predictive and residual
+admissibility states. The companion research studies changing admissible
+domains, minimax uncertainty, certified completion width, and a separate
+hypothesis of generative memory.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Manuscript</th>
+<th>Current research version</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="paper.html">Likely and Allowed</a></td>
+<td>v1.2 candidate</td>
+<td>Mathematical text; exact-arithmetic R9/R10; prior core Lean proof
+suite; migration coverage tracked separately</td>
+</tr>
+<tr>
+<td><a href="papers/possibility-expansion.html">The Possibility
+Expansion</a></td>
+<td>v0.2 candidate</td>
+<td>Text proofs and finite checks; expansion dependency chain compiled
+in Lean 4.36</td>
+</tr>
+<tr>
+<td><a href="papers/expansion-drift.html">When Expansion Changes the Old
+Odds</a></td>
+<td>14 December supplement</td>
+<td>Two-regime drift proof and numerical receipts; targeted Lean
+compilation and axiom audit</td>
+</tr>
+<tr>
+<td><a href="papers/beyond-fixed-possibility.html">Beyond Fixed
+Possibility</a></td>
+<td>v0.2 candidate</td>
+<td>Multi-regime text proofs, 304 numerical checks, three Lean lemmas
+compiled; partial formalization</td>
+</tr>
+<tr>
+<td><a href="papers/remembered-possibility.html">Intelligence Through
+Remembered Possibility</a></td>
+<td>v0.1 research prototype</td>
+<td>Transfer demonstration, not a proof of recursive intelligence</td>
+</tr>
+</tbody>
+</table>
+<h1 id="reproducibility">Reproducibility</h1>
+<ul>
+<li><a href="verify/release-2026-12-14/target-audit.tsv">Targeted Lean
+4.36 audit</a>: 96 theorem declarations, including generated
+auxiliaries; standard axioms only.</li>
+<li><a href="verify/release-2026-12-14/target-build.log">Targeted build
+log</a>: 6,381 jobs, successful build.</li>
+<li><a href="verify/release-2026-12-14/r9_mandatory_feasibility.json">R9
+mandatory-feasibility receipt</a>: 7,774 families, 15,548 certificates,
+33,816 admissions, 64,387 diamonds.</li>
+<li><a
+href="verify/release-2026-12-14/r10_width_supermodularity.json">R10
+width-supermodularity receipt</a>: 51 posets, 31,880 weighted
+comparisons, 459 greedy cases.</li>
+<li><a
+href="verify/release-2026-12-14/multi-regime-validation.json">Multi-regime
+numerical receipt</a>: 304 cases, independently encoded primal, dual and
+vertex optimizations.</li>
+</ul>
+<p>The build-job count is not a theorem count. The audit count includes
+compiler-generated auxiliary declarations. The historical 4.35 archive
+and new 4.36 audit must not be added together. The research revisions
+are candidates, not claims of complete Lean coverage, peer review, or
+established novelty.</p>
+<p><a href="report.html">Original ARC report</a> · <a
+href="arc.html">ARC data</a> · <a href="index.html#verify">Original
+interactive simulator and verification</a></p>
+</body>
+</html>

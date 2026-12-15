@@ -1,0 +1,8 @@
+PASS Repetition cannot create an observation
+PASS Ambiguous resistance leaves cause unresolved
+PASS Active probe distinguishes live hypotheses
+PASS Forged receipts and replay do not change knowledge
+PASS Direct ground truth is scoped and auditable
+PASS Sensor receipts cannot cross worlds
+PASS Predicted outcomes are visible before running a test
+PASS An intervention respects the declared cost budget

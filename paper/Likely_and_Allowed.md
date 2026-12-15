@@ -2,13 +2,18 @@
 title: "Likely and Allowed"
 subtitle: "The Joint State of Prediction and Admissibility"
 author: "Joshua Matthew Carter, Independent researcher"
-date: "Version 1.1, December 2026"
+date: "Version 1.2 — research revision candidate, 13 December 2026"
 
 ---
 
+
+## Release verification status — 14 December 2026
+
+The December 14 migration targets Lean 4.36.0 and matching Mathlib. The expansion–drift–multi-regime dependency chain compiled in 6,381 Lake jobs and 96 theorem declarations (including generated auxiliaries) passed the standard-axiom audit. These are not full-repository counts. The new mandatory-feasibility and supermodularity results have displayed mathematical proofs; independently regenerated R9 and R10 receipts are included. The complete kernel-coverage boundary is recorded in the release verification ledger. A finite check is not a general theorem proof.
+
 ## Abstract
 
-Give a forecaster the exact probability law of a process, then ask what happens next given that the future must obey a declared rule. If it ignores which futures the rule still allows, it can be forced to be wrong by as much as any forecaster can be: error $1-1/d$ on a $d$-symbol alphabet. A model can predict the next word perfectly and still write code that will not compile. Knowing what is likely is not knowing what is allowed, and I make that distinction exact. A history carries two states: its predictive state $\varepsilon$, which fixes its future law, and its residual state $\kappa$, which fixes which continuations a separately declared rule still admits. Each is classical on its own. I prove that the pair $J=(\varepsilon,\kappa)$ is exactly the state of survival-aware prediction. Every survival probability and every survival-conditioned forecast depends only on $J$. Conversely, under full support the ordinary forecast together with those survival reports recovers $J$. When the rule has finite index $k$ and the process has finite Hankel rank $m$, the horizon $\max(k-2,\,m-1)$ suffices, and no shorter horizon works in general. Survival reports alone can need less state. The converse survives noise. Reports that agree within an explicit margin pin down the residual state exactly and the predictive state to within a bound set by an observability constant, and I give counterexamples showing that neither constant can be dropped. The same state gives value bounds for planning, tight bounds on certificate bases for search by elimination, and a sharp map of when the canonical machine is canonical. The core theorems are machine-checked in Lean 4 (165 theorems, standard axioms only), and exact-arithmetic receipts check every stated finite instance.
+Give a forecaster the exact probability law of a process, then ask what happens next given that the future must obey a declared rule. If it ignores which futures the rule still allows, it can be forced to be wrong by as much as any forecaster can be: error $1-1/d$ on a $d$-symbol alphabet. A model can predict the next word perfectly and still write code that will not compile. Knowing what is likely is not knowing what is allowed, and I make that distinction exact. A history carries two states: its predictive state $\varepsilon$, which fixes its future law, and its residual state $\kappa$, which fixes which continuations a separately declared rule still admits. Each is classical on its own. I prove that the pair $J=(\varepsilon,\kappa)$ is exactly the state of survival-aware prediction. Every survival probability and every survival-conditioned forecast depends only on $J$. Conversely, under full support the ordinary forecast together with those survival reports recovers $J$. When the rule has finite index $k$ and the process has finite Hankel rank $m$, the horizon $\max(k-2,\,m-1)$ suffices, and no shorter horizon works in general. Survival reports alone can need less state. The converse survives noise. Reports that agree within an explicit margin pin down the residual state exactly and the predictive state to within a bound set by an observability constant, and I give counterexamples showing that neither constant can be dropped. The same state gives value bounds for planning, tight bounds on certificate bases for search by elimination, and a sharp map of when the canonical machine is canonical. The recovered Lean baseline includes machine-checked core theorems and later extensions; the new rank-exact and mandatory-completion results have mathematical proofs and independently reproduced exhaustive finite receipts, with fresh Lean formalization still pending. In particular, mandatory feasibility can invalidate any single-layer estimate; an exact matching correction supplies an extremal certificate basis, and a supermodularity theorem yields a greedy guarantee for reducing the worst-case basis count by sound admissions.
 
 ---
 
@@ -36,9 +41,9 @@ The second result identifies the joint state $J=(\varepsilon,\kappa)$ with a spe
 
 The paper then answers four questions.
 
-**Q1.** *When is the joint state enough to act?* Exactly when the objective factors through it, and in that case single-step choices and multi-step values are determined by $J$ with no extra hypothesis (Proposition 6.1). The deterministic update of $\varepsilon$ that multi-step results use is the classical unifilarity of causal states (Lemma 2.11).
+**Q1.** *When is the joint state enough to act?* Factoring the reward and policy through it is sufficient for the stated single-step choices and multi-step values (Proposition 6.1). It is not necessary for a particular argmax: adding a history-dependent constant to all action rewards leaves that argmax unchanged. A necessity claim must specify which reports or values must be preserved. The deterministic update of $\varepsilon$ that multi-step results use is the classical unifilarity of causal states (Lemma 2.11).
 
-**Q2.** *How large can a certificate basis be?* An elimination search that stores minimal certified impossibilities (nogoods) can need exponentially many of them, by Sperner's theorem. When admissible configurations have at most $r$ elements it needs at most $\binom{n}{\min(r+1,\lfloor n/2\rfloor)}$, which is polynomial for fixed $r$; both bounds are attained, the second for every $r$ (Section 7).
+**Q2.** *How large can a certificate basis be?* An elimination search that stores minimal certified impossibilities (nogoods) can need exponentially many of them, by Sperner's theorem. When admissible configurations have at most $r$ elements it needs at most $\binom{n}{\min(r+1,\lfloor n/2\rfloor)}$, which is polynomial for fixed $r$; both bounds are attained, the second for rank at most $r$ (Section 7). Sections 7.6–7.8 sharpen this to exact rank, arbitrary mandatory feasible configurations, certified matching, and sound-evidence selection.
 
 **Q3.** *What happens when residual states are only approximately equal?* Value differences are controlled by the depth at which two residuals first disagree, geometrically in the discount factor, with matching lower-bound examples, in both a planning and a stochastic setting (Propositions 6.3 and 6.4).
 
@@ -81,19 +86,6 @@ The elementary ingredients are classical. Theorem 4.1 realizes a full reachable 
 
 The motivation is search by elimination. Instead of asking what a solution is, ask what it cannot be. One certified impossibility can remove every candidate that shares the disqualifying structure, so a small number of local refutations can collapse a combinatorially large space. That discipline needs a state that tracks what remains possible, kept separate from the state that tracks what is likely, and it needs to know when the two must be combined.
 
-## The linked code submission
-
-FATE, my ARC Prize 2026 code submission for the ARC-AGI-2 track (Kaggle notebook `netphantom17/fate-ssm-final`, submission 57677356), was built and documented under this theory's working name, *Survival State Mechanics* (SSM). It does not test the theorems of this paper. Its candidate answers come from a public open-weights pipeline that is not mine. My part is the selection layer: the model's likelihood may only order candidates, and only an admissibility rule mined from the demonstrations may demote them. That is the division between likely and allowed that this paper makes exact. The submission's score belongs to the pipeline and the layer together, and I claim nothing about it here. The notebook's terms translate as follows.
-
-| Notebook | This paper |
-|---|---|
-| Survival State Mechanics (SSM) | the joint state of prediction and admissibility |
-| survival state $\kappa$ | residual state $\kappa$ (Definition 2.4) |
-| survival semantics; the demonstration ledger (shape, palette, count invariants) | admissibility rule $V$ |
-| model score, candidate likelihood | predictive state $\varepsilon$ and its forecast (Definition 2.10) |
-| SSM mask (variant V1): demote ledger-inadmissible candidates | ordering by $\varepsilon$, demotion by $V$ |
-| FATE-certified program (variant V2) | certified admissible, status $\mathrm A$ (Definition 2.17) |
-| nogood, certified elimination | certified exclusion, status $\mathrm X$ (Definition 2.17) |
 
 ## Organization
 
@@ -453,9 +445,9 @@ If $b_L>0$ and $\Delta_H<b_L$, then the residuals agree on all words of length a
 
 (b) Suppose the actual Hankel rank of $p$ is $r<\infty$. There are supported histories $g_1,\ldots,g_r$ and words $w_1,\ldots,w_r$ with $|w_j|\le r-1$ such that
 $$O_{ij}=P_{g_i}(w_j)$$
-is invertible. Fix such a choice and set $C_{\rm obs}=\sum_{i,j}|(O^{-1})_{ij}|$. If $H\ge r-1$ and the ordinary forecast discrepancy through $H$ is at most $\delta$, then
+is invertible. Fix such a choice and set $C_{\mathrm{obs}}=\sum_{i,j}|(O^{-1})_{ij}|$. If $H\ge r-1$ and the ordinary forecast discrepancy through $H$ is at most $\delta$, then
 $$\operatorname{TV}(P_h^{(\infty)},P_{h'}^{(\infty)})
-\le \min\{1,C_{\rm obs}\delta/2\}.$$
+\le \min\{1,C_{\mathrm{obs}}\delta/2\}.$$
 Here $P_h^{(\infty)}$ is the ordinary law on infinite futures.
 
 (c) Put $N_\kappa=\min\{|z|:V(hz)\ne V(h'z)\}$, with $\min\varnothing=\infty$, and $\gamma^\infty=0$. For $0<\gamma<1$ define
@@ -463,7 +455,7 @@ $$D_\gamma(J(h),J(h'))=
 \operatorname{TV}(P_h^{(\infty)},P_{h'}^{(\infty)})+\gamma^{N_\kappa}.$$
 Under (a) and (b), with $H\ge r-1$,
 $$D_\gamma(J(h),J(h'))
-\le\min\{1,C_{\rm obs}\Delta_H/2\}+\gamma^{L+1}.$$
+\le\min\{1,C_{\mathrm{obs}}\Delta_H/2\}+\gamma^{L+1}.$$
 If $k$ is finite and $L\ge k-2$, the residual term on the right can be replaced by zero. The same is true for $k=1$ without a threshold condition.
 
 *Proof.* (a) If $V(hz)\ne V(h'z)$ for $|z|\le L$, one of $B_h(z),B_{h'}(z)$ is zero and the other is $P_h(z)$ or $P_{h'}(z)$. Their absolute difference is at least $b_L$. It cannot be bounded by $\Delta_H<b_L$. Thus no such word exists. Proposition 2.7 gives equality of residual states at $L\ge k-2$.
@@ -471,7 +463,7 @@ If $k$ is finite and $L\ge k-2$, the residual term on the right can be replaced 
 (b) The Hankel row space has dimension $r$. Null histories give zero rows. Select $r$ supported histories whose rows form a basis and normalize those rows by $p(g_i)$. They remain a basis and are the future laws $\mu_i=P_{g_i}$. In a minimal $r$-dimensional linear representation the columns $T^w\theta$, $|w|\le r-1$, span the observable column space: the increasing spans start with a nonzero vector, and any equality between consecutive spans makes the span invariant under every $T^e$, exactly as in Lemma 2.12. Since the representation is observable and has dimension $r$, this span has dimension $r$. Choose $r$ of these columns that are independent. Evaluation on the chosen row basis gives the invertible matrix $O$.
 
 The signed difference of the normalized rows for $h,h'$ has a unique expansion $\sum_i c_i\mu_i$. This identity first holds on cylinders. Each $\mu_i$ is a probability measure on infinite futures, so both sides extend to finite signed measures; uniqueness on the cylinder algebra makes the identity valid on the full sigma-algebra. For the row vector $v$ with $v_j=P_h(w_j)-P_{h'}(w_j)$ one has $v=cO$, hence $c=vO^{-1}$. A cylinder of length $|w_j|$ has probability difference at most the total-variation distance of that marginal, so $|v_j|\le\delta$. Therefore
-$$\sum_i|c_i|\le\delta\sum_{i,j}|(O^{-1})_{ji}|=C_{\rm obs}\delta.$$
+$$\sum_i|c_i|\le\delta\sum_{i,j}|(O^{-1})_{ji}|=C_{\mathrm{obs}}\delta.$$
 The total variation norm of $\sum_i c_i\mu_i$ is at most $\sum_i|c_i|$. Since it is a difference of probability measures, its total mass is zero and its probability-distance convention is half that norm. This gives (b), together with the universal upper bound one.
 
 (c) Part (a) gives $N_\kappa>L$, so $\gamma^{N_\kappa}\le\gamma^{L+1}$. Part (b) applies with $\delta\le\Delta_H$. If the residual states agree, $N_\kappa=\infty$ and their contribution is zero. ◻
@@ -479,7 +471,7 @@ The total variation norm of $\sum_i c_i\mu_i$ is at most $\sum_i|c_i|$. Since it
 I use killed vectors to avoid comparing a defined conditional law with an undefined one. If the raw reports instead satisfy $|S_n-S_n'|\le\delta$ and $\operatorname{TV}(Q_n,Q_n')\le\delta$ whenever both laws are defined, then
 $$\|S_nQ_n-S_n'Q_n'\|_1
 \le |S_n-S_n'|+2\min(S_n,S_n')\operatorname{TV}(Q_n,Q_n')\le3\delta.$$
-To prove the first inequality, suppose $S_n\ge S_n'$ and write the difference as $(S_n-S_n')Q_n+S_n'(Q_n-Q_n')$; the reverse ordering is the same calculation with the roles exchanged. If either survival mass is zero, the killed-vector distance is the other mass. Thus raw survival errors and ordinary forecast errors at most $\delta$ imply $\Delta_H\le3\delta$. If every conditional symbol probability along the relevant continuations is at least $\alpha>0$, then $b_L\ge\alpha^L$. The condition $3\delta<\alpha^L$ suffices for (a). The predictive term in (b) still uses $C_{\rm obs}\delta/2$, since the ordinary forecasts themselves have error at most $\delta$.
+To prove the first inequality, suppose $S_n\ge S_n'$ and write the difference as $(S_n-S_n')Q_n+S_n'(Q_n-Q_n')$; the reverse ordering is the same calculation with the roles exchanged. If either survival mass is zero, the killed-vector distance is the other mass. Thus raw survival errors and ordinary forecast errors at most $\delta$ imply $\Delta_H\le3\delta$. If every conditional symbol probability along the relevant continuations is at least $\alpha>0$, then $b_L\ge\alpha^L$. The condition $3\delta<\alpha^L$ suffices for (a). The predictive term in (b) still uses $C_{\mathrm{obs}}\delta/2$, since the ordinary forecasts themselves have error at most $\delta$.
 
 The observable basis and its inverse are finite objects. Their existence follows from finite rank [16, 28] and the short-test argument of Paz [54]. The constant depends on the process and on the chosen basis. I make no claim that this basis minimizes it.
 
@@ -593,7 +585,7 @@ For any supported symbol set $X_j(e)=c(j,e)+\gamma U(je)$. Rewards and values gi
 
 Starting from zero, every iterate is nonnegative and symmetric, since swapping $j,j'$ leaves all coefficients unchanged. On the diagonal both the TV and reward differences vanish, and a function with zero diagonal is mapped to another such function. Passing to the limit proves symmetry and $D_s(j,j)=0$. ◻
 
-This $D_s$ uses a maximal coupling of the next symbols with successor pairs fixed on its matched part. It need not be an optimal Kantorovich bound [26], and I do not assert the triangle inequality. It is no larger than the directed bound obtained by replacing $a_e$ on shared support with $P_{j'}(e)$. To see this, let $D_{\rm dir}$ be that directed operator's fixed point. It is nonnegative by iteration from zero. Since $a_e\le P_{j'}(e)$ on shared support and each bracket is nonnegative, $\mathcal T D_{\rm dir}\le D_{\rm dir}$. Monotone iteration and contraction give $D_s\le D_{\rm dir}$. The directed coefficients need not form a coupling because $P_{j'}(e)$ can exceed $P_j(e)$; symmetry is not guaranteed for that operator. The symmetric bound retains a finite rational linear system on the joint-state pairs.
+This $D_s$ uses a maximal coupling of the next symbols with successor pairs fixed on its matched part. It need not be an optimal Kantorovich bound [26], and I do not assert the triangle inequality. It is no larger than the directed bound obtained by replacing $a_e$ on shared support with $P_{j'}(e)$. To see this, let $D_{\mathrm{dir}}$ be that directed operator's fixed point. It is nonnegative by iteration from zero. Since $a_e\le P_{j'}(e)$ on shared support and each bracket is nonnegative, $\mathcal T D_{\mathrm{dir}}\le D_{\mathrm{dir}}$. Monotone iteration and contraction give $D_s\le D_{\mathrm{dir}}$. The directed coefficients need not form a coupling because $P_{j'}(e)$ can exceed $P_j(e)$; symmetry is not guaranteed for that operator. The symmetric bound retains a finite rational linear system on the joint-state pairs.
 
 In answer to Q3, the value gap between two histories is governed by the first time the future can tell their residual states apart, it decays geometrically in that time, and the family of Proposition 6.3(d) attains the bound in both settings.
 
@@ -630,6 +622,87 @@ This is folklore; it is stated explicitly in [38].
 For fixed $r$ both bounds are polynomial in $n$, of degree $r+1$ and $r$. The distinction between "rank at most $r$" and "rank exactly $r$" matters for large $r$: over families of rank exactly $r$ the bound need not be attained (for $n=4$ and $r=2,3,4$ the maxima are $5,3,0$ against $6$). Receipt R4 enumerates every down-closed family on up to five points, all $7580$ of them for $n=5$, and confirms the reconstruction lemma, the shattering lemma, both bounds, and the exact maxima.
 
 In answer to Q2, certificate bases are guaranteed to be small when admissible partial configurations are small, and down-closure alone guarantees nothing better than the exponential bound.
+
+## 7.6 Exact rank and mandatory feasible configurations
+
+Let $D$ be a nonempty down-closed family on $[n]$, with rank exactly $r$. We now distinguish the mandatory feasible configurations $D$ from an unknown down-closed completion $K\supseteq D$ of rank exactly $r$. Write $M(K)$ for the minimal nonmembers of $K$. Define
+
+$$P_D=\{x\subseteq[n]: |x|\le r+1,\ x\notin D\},\qquad W_r(D)=\max_{K\supseteq D,\ \operatorname{rk}(K)=r}|M(K)|.$$
+
+The order on $P_D$ is inclusion; width $w(P)$ is the maximum cardinality of an antichain, with width zero for the empty poset. The rank cap is fixed, not recomputed while changing $D$.
+
+**Theorem 7.6 (Exact completion width).** $W_r(D)=w(P_D)$. Every maximum antichain $A$ of $P_D$ is the exact minimal-nonmember basis of a rank-$r$ completion of $D$.
+
+*Proof.* Every feasible completion has its minimal nonmembers in $P_D$, since each has size at most $r+1$ and is outside $D$. They form an antichain. Conversely, for a maximum antichain $A\subseteq P_D$, define $K_A=\{x: \nexists a\in A,\ a\subseteq x\}$. This family is down-closed, contains $D$, and has $M(K_A)=A$: every $a\in A$ is excluded and every proper subset is included by incomparability; every excluded set contains an element of $A$. If $r<n$, every $(r+1)$-set lies in $P_D$. Since a maximum antichain is inclusion-maximal, each such set is comparable with some $a\in A$, hence contains one because $|a|\le r+1$. No $(r+1)$-set belongs to $K_A$. Therefore its rank is at most $r$, and at least $r$ because it contains $D$. If $r=n$, $D=2^{[n]}$, $P_D=A=\varnothing$ and the statement still holds. $\square$
+
+**Corollary 7.7 (Sharp exact-rank bound).** Put $j=\min(r+1,\lceil n/2\rceil)$. Over nonempty down-closed $K$ of rank exactly $r$, the maximum is
+
+$$\boxed{\binom nj-\binom rj}.$$
+
+We use $\binom ab=0$ for $b>a$. For $n=0$ the maximum is zero. For $r=n$ it is also zero.
+
+*Proof.* Every rank-$r$ family contains the principal ideal $2^R$ of some $r$-set $R$. By Theorem 7.6 it suffices to determine the width of $P_{2^R}$. For $r<n$, this poset is the truncation at total size $r+1$ of $B_r\times(B_{n-r}\setminus\{\varnothing\})$, where $B_d$ is the Boolean lattice on $d$ points. Use a symmetric saturated chain decomposition of each Boolean lattice. Removing the empty element shortens just its chain, changing that chain's endpoint-rank sum from $n-r$ to $n-r+1$. The product of two saturated chains admits a symmetric chain decomposition relative to the rectangle's minimum and maximum total rank (repeatedly remove a chain along two adjacent sides, leaving the smaller rectangle). Thus the resulting chains have endpoint-rank sum $n$ or $n+1$. Each crosses rank $\lceil n/2\rceil$. After truncation, every nonempty remaining chain crosses $j$: if the cutoff is smaller than the middle rank, any chain that survives passes through the cutoff; otherwise it passes through the middle. Consequently any antichain meets at most one member of each chain, and their common layer $j$ attains that bound. Its cardinality is $\binom nj-\binom rj$. The construction from Theorem 7.6 realizes this width as an exact-rank basis. This is an application of classical chain decompositions; Logan's 2002 result on deleting a Boolean interval directly supplies closely related nested-chain and normalized-matching structure. No independent priority is claimed for the principal-ideal formula. $\square$
+
+For $n=4$, the exact maxima for ranks $0,1,2,3,4$ are $4,6,5,3,0$. The distinction from the rank-at-most bound in Proposition 7.5 is substantive.
+
+## 7.7 The mandatory-feasibility correction
+
+The principal-ideal argument does not justify subtracting the number of mandatory feasible configurations in the middle layer for an arbitrary $D$. Define $j$ as above, $L=\{x\in P_D:|x|=j\}$ and $H=\{x\in P_D:|x|>j\}$. For $T\subseteq H$, define its restricted lower shadow $s(T)=\{x\in L:\exists y\in T,\ x\subset y\}$. Empty maxima below include the empty set, contributing zero.
+
+**Theorem 7.8 (Exact shadow correction).**
+
+$$W_r(D)=|L|+\delta(D),\qquad \delta(D)=\max_{T\subseteq H\text{ antichain}}(|T|-|s(T)|).$$
+
+Equivalently, construct a bipartite graph with left vertices $L\cup H$, right vertices a second copy of $H$, and edges $x\to y$ iff $x\subsetneq y$. If $\nu$ is its maximum matching size, then
+
+$$\boxed{\delta(D)=|H|-\nu}.$$
+
+In particular the layer formula is exact if and only if the right vertices can all be matched, or equivalently if and only if $|N^-(S)|\ge |S|$ for every $S\subseteq H$, where $N^-(S)$ consists of all strict lower neighbors in $L\cup H$. Equivalently every upper antichain has a restricted shadow at least as large as itself. These are exact tests, not just sufficient conditions. When $H=\varnothing$, the correction is zero. The criterion requires all comparability edges, not merely adjacent ranks.
+
+*Proof.* In the full Boolean lattice take a symmetric chain decomposition. For each element of an antichain below rank $j$, move it up its chain to rank $j$. Different elements occupy different chains; since $j\le\lceil n/2\rceil$, each required chain reaches rank $j$. The moved elements remain outside $D$ by upward closure of its complement. They cannot become subsets of an unchanged higher element, since their original subsets would already have been comparable to it. They cannot coincide with an unchanged layer element for the same reason. Thus width is unchanged after discarding all ranks below $j$. On this upper tail, for an upper antichain $T$, the largest antichain with upper portion $T$ is $T\cup(L\setminus s(T))$. Maximizing proves the shadow formula.
+
+By Dilworth's theorem and the standard bipartite matching reduction for finite posets, the width of the tail is $|L|+|H|-\nu$: a matching joins elements into vertex-disjoint increasing chains, and a minimum chain partition conversely induces a matching by linking successive elements. Layer-$j$ elements have no strict lower neighbor in the tail, so omitting their right copies has no effect. Hall's marriage theorem gives the stated local deficiency test. To see the exact relation to shadows directly, take any $S\subseteq H$ and let $T$ be its maximal elements. Every element of $S\setminus T$ and every member of $s(T)$ lies in $N^-(S)$, giving $|S|-|N^-(S)|\le |T|-|s(T)|$. Conversely, taking $S$ to be the lower closure of $T$ within $H$ makes this inequality an equality. $\square$
+
+**Certified algorithm.** Compute a maximum matching on the comparability graph. Its edges give a chain partition of the tail, providing an upper bound by chain counting. A maximum antichain of the same size (from the corresponding minimum vertex cover) gives a lower bound and, by Theorem 7.6, an actual extremal completion. For a certificate on all of $P_D$, either run the matching algorithm there or lift the tail bound using the chain-pushing proof. A verifier needs only check pairwise incomparability, chain comparability, exact vertex coverage, and agreement of counts. The supplied code verifies the full-poset certificate as well as the tail certificate. With $N=|P_D|$ and $E$ comparability edges, the construction is polynomial in the explicit poset size (e.g. $O(E\sqrt N)$ for Hopcroft--Karp, after graph construction). It is not polynomial in $n$ in general: $N$ itself can be exponential, and explicit edge generation can cost $O(N^2)$. The receipt uses a simpler augmenting-path algorithm, not Hopcroft--Karp.
+
+**Counterexample to any largest-layer rule.** On $[5]$, let the maximal mandatory feasible faces, using bit-mask notation with bit $i-1$ corresponding to commitment $i$, be $7,11,13,14,19,20,24$. Their downward closure has rank 3. Here $j=3$, the rank-3 and rank-4 available layers each have five elements, and the maximum antichain has six: $15,21,22,25,26,28$. One chain certificate of size six is $(15)$, $(21,23)$, $(22,30)$, $(25,29)$, $(26,27)$, $(28)$. The basis contains a rank-4 member and five rank-3 members, so no single layer attains width. Across all 7,580 nonempty down-closed families on five commitments, the naive rank-$j$ formula fails in 997, and even the best available layer fails in 205. These counts are exhaustive finite evidence, not the proof. The same calculation on all 7,774 families on zero through five commitments independently agrees with the maximum-over-completions dynamic program.
+
+## 7.8 Dynamic mandatory feasibility and a new optimization direction
+
+**Proposition 7.9 (Single admission sensitivity).** Let $x$ be a minimal nonmember of $D$ with $|x|\le r$. Then $D'=D\cup\{x\}$ is down-closed of rank $r$, and
+
+$$0\le W_r(D)-W_r(D')\le 1.$$
+
+The difference equals 1 exactly when every maximum antichain of $P_D$ contains $x$. If $|x|<j$, the difference is zero. Writing $d=W_r(D)-W_r(D')$, the correction changes by
+
+$$\delta(D')-\delta(D)=\mathbf 1_{|x|=j}-d.$$
+
+*Proof.* The new poset is $P_D\setminus\{x\}$. Removing one vertex from a maximum antichain leaves an antichain of size at least $W_r(D)-1$; no antichain of the smaller poset exceeds the original width. Equality of widths is equivalent to an original maximum antichain avoiding $x$. The upper-tail formula proves the below-layer case. The correction formula follows from the change in layer size. $\square$
+
+An important consequence is that evidence can make a naive layer estimate worse even while the true worst-case certificate count never increases. The correction is not itself a complexity measure. A certificate-count bound also does not measure proof length, cost, or actual search performance.
+
+**Theorem 7.10 (Width supermodularity on filters).** For a finite poset $P$ and upward-closed subsets $U,V\subseteq P$,
+
+$$w(U)+w(V)\le w(U\cup V)+w(U\cap V).$$
+
+The same inequality holds for maximum antichain weight with fixed nonnegative vertex weights. For fixed $r$, the map $W_r$ is decreasing and supermodular on the lattice of nonempty mandatory ideals of rank $r$ sharing a common mandatory rank-$r$ face (so intersections remain in its domain).
+
+*Proof.* Choose maximum (or maximum-weight) antichains $A\subseteq U$ and $B\subseteq V$. Their union has no strict chain of three elements, since two of the three would belong to one antichain. Let $C$ be the minimal elements of $A\cup B$. Let $E$ consist of the nonminimal elements of $A\cup B$, together with $A\cap B$. The nonminimal elements are maximal, hence incomparable; common elements are incomparable with all others. Thus $C,E$ are antichains. Also $C\subseteq U\cup V$; each nonminimal element is above an element of the other antichain, so belongs to $U\cap V$ by upward closure. Common elements also belong to the intersection. Counting with multiplicity, the multiset union of $C,E$ equals that of $A,B$. The inequality follows, including the weighted case. For $W_r$, apply this to complements in the fixed truncated Boolean poset and use Theorem 7.6. Monotonicity follows from inclusion. $\square$
+
+The upward-closure hypothesis is essential: in the two-element chain, taking the two distinct singleton subsets gives widths 1 and 1 but union width 1 and intersection width 0. Likewise, allowing the rank cap to change invalidates the fixed-poset argument. The theorem is not a claim about arbitrary feasible-domain dynamics.
+
+**Corollary 7.11 (Sound-evidence selection).** Fix a mandatory ideal $D$ of rank $r$ and a collection of candidates $F_i$ with $|F_i|\le r$, each admitting a sound feasibility certificate under the same rule. Let $D_S=D\cup\bigcup_{i\in S}2^{F_i}$, and let $g(S)=W_r(D)-W_r(D_S)$. Then $g$ is normalized, monotone and submodular. Under a cardinality budget $b\ge1$, greedy selection by largest marginal gain attains at least $1-(1-1/b)^b\ge1-1/e$ of the maximum possible reduction.
+
+*Proof.* $D_{S\cup T}=D_S\cup D_T$ and $D_{S\cap T}\subseteq D_S\cap D_T$. Supermodularity and decreasingness give $W_r(D_S)+W_r(D_T)\le W_r(D_{S\cup T})+W_r(D_{S\cap T})$. Subtract from twice $W_r(D)$ to obtain submodularity. Normalization and monotonicity are immediate. For a size-$b$ optimal set $O$, submodularity bounds the remaining gap at each greedy step by the sum of at most $b$ available marginal gains from $O$; hence the largest marginal is at least one $b$th of the gap. Iterating gives the stated bound. If fewer than $b$ candidates exist, selecting all is optimal. $\square$
+
+This guarantee is a statement about **worst-case certificate-budget reduction among sound admissions**, not about the truth of a proposed configuration or the runtime of discovering evidence. All admissions must independently be certified. A probabilistic model can propose the candidates but cannot license them. Unequal evidence costs, noisy oracle access, overlapping proofs, changing rank, and dynamic constraint revision require separate analysis. The natural falsification study compares greedy with exact subset enumeration on small instances and with random and cardinality-only priorities under matched verification budgets; a practical advantage is not established by this theorem alone.
+
+## 7.9 Prior art and validation boundary
+
+Sperner, symmetric chain decompositions, Dilworth, Hall, bipartite matching, and greedy submodular maximization are classical. For prior work directly relevant to the exact-rank bound see M. J. Logan, *Sperner theory in a difference of Boolean lattices*, Discrete Mathematics 257 (2002) (bibliographic page: https://experts.umn.edu/en/publications/sperner-theory-in-a-difference-of-boolean-lattices/). For the matching technique see K. Engel, *Sperner Theory*, Chapter 5, DOI 10.1017/CBO9780511574719.006. The cardinality-budget greedy bound is the classical result of Nemhauser, Wolsey and Fisher, *An analysis of approximations for maximizing submodular set functions—I*, Mathematical Programming 14 (1978), 265--294. The mandatory-completion interpretation, exact shadow correction and sound-evidence optimization form the candidate contribution here. No claim of priority for the general width inequality is made without further literature review; the targeted search has not established its novelty.
+
+The proof text and finite receipt R9 are newly reconstructed in this revision. The original later conversation reported Lean verification of the exact-rank and correction results; its source modules and build logs were not recovered. Consequently none of Theorems 7.6--7.11 is represented as kernel-checked in this release. The previous 27-module Lean baseline and its archived logs are retained separately; they do not certify this new text. The draft Lean module under `lean/pending/` is a starting point, not a validated extension to the build. The finite receipt checks all families through $n=5$, independent completion optimization, actual extremal reconstructions, chain and antichain certificates, single-admission bounds and supermodular diamond inequalities. General statements rest on the displayed mathematical proofs. Independent peer review and a fresh Lean replay of the new formalization remain required.
+
 
 # 8. Beyond determinism (Q4)
 
@@ -918,13 +991,15 @@ The scripts through `base/nfa_noncanonicity_receipt.py` write receipts with the 
 | `base/nfa_noncanonicity_receipt.py` (I) | 8.5            | both presentations, unbounded exactness decision, the $328$/$164$ census                                                                                                                                                                                                                             |
 | `r8_extensions.py` | 4.4–4.5, 5.10–5.14, symmetric 6.4, 9.4–9.8 | product partitions; actual-rank horizon witnesses; minimax examples; killed-series quotient; probability margins and inverse bounds; HMM posteriors; rare-word and mixture obstructions; destination tilts; $Q$-process and QSD eigenvectors; implicit derivatives; symmetric value bounds; neutral and commutator counterexamples |
 
-`run_release.py` runs the scripts from `r1_joint_state.py` through `base/nfa_noncanonicity_receipt.py` and writes `MANIFEST.json`. Run `python3 r8_extensions.py` separately for the last table row.
+`run_release.py` runs the scripts from `r1_joint_state.py` through `base/nfa_noncanonicity_receipt.py` and writes `MANIFEST.json`. Run `python3 r8_extensions.py` separately for the last table row. The newly reconstructed R9 (`r9_mandatory_feasibility.py`) checks 7,774 down-closed families and exact completion maxima, and R10 (`r10_width_supermodularity.py`) independently checks weighted finite-poset filter pairs and small greedy-selection instances. These are separate from the archived baseline receipt manifest.
 
 ## Machine-checked proofs
 
+**Coverage note for this revision.** The following table is the historical core map, not a statement that all the manuscript is kernel-checked. The recovered December 13 baseline (`lean/COVERAGE.md`) records 27 replayed proof modules, 821 audited declarations including generated auxiliaries, and explicitly partial coverage. New Sections 7.6–7.8 are separate, mathematically proved and finite-tested in R9 and R10; their fresh Lean proof source is pending.
+
 The table below identifies the Lean 4 formalization in the library `LikelyAllowed`, with Mathlib and toolchain `v4.35.0-rc3`. Its scope is the files and theorem names listed there. Running `lake build` in that project checks those files, and `Audit.lean` prints the axioms of the main declarations. The Lean names use `resSet V h` for $R_V(h)$, `ResEquiv V` for its residual congruence, `AdmMonotone V` for monotonicity, `Process.EpsEquiv` and `Process.JEquiv` for the predictive and joint states, and `Process.survProb` for $S_n$. The exclusion formulation of Section 2.5 and the support interface of Theorem 9.2 and Proposition 9.3 are proved in the text and have finite checks in `verify_exclusion_interface.py`; they are not in this Lean table. Proposition 4.4, Theorem 4.5, Propositions 5.10 and 5.11, the strictness half of Proposition 5.12, Theorem 5.13, Example 5.14, Propositions 9.4–9.5, Theorem 9.6, Proposition 9.7, and Remark 9.8 are also outside the Lean coverage; their text proofs and finite checks are separate.
 
-The table lists, for each formalized result, the file and the main Lean names; `LEAN_MAP.md` in the project gives every name and notes where the Lean statement is a slight variant (for instance, Proposition 6.3 is stated with the detection time as a hypothesis on agreement up to a given step, and Proposition 4.2 assumes finite indices of $\varepsilon$ and $\kappa$). The following are proved in the text but not formalized: Lemma 5.2, the limit clause of Proposition 5.3, Proposition 5.7, Examples 5.8 and 5.9, Remark 5.5, the case of infinite detection time in Proposition 6.3 and the fixed-point remark after it, Proposition 6.4, Remark 7.2, the maxima for rank exactly $r$ after Proposition 7.5, Proposition 8.7, the second half of Observation 8.2, and the census in Proposition 8.5; the receipt table states which finite instances each script covers.
+The table lists, for each formalized result, the file and the main Lean names; `LEAN_MAP.md` in the project gives every name and notes where the Lean statement is a slight variant (for instance, Proposition 6.3 is stated with the detection time as a hypothesis on agreement up to a given step, and Proposition 4.2 assumes finite indices of $\varepsilon$ and $\kappa$). At the historical core checkpoint, the following were listed as text proofs or finite checks rather than full Lean formalizations (see the recovered `lean/COVERAGE.md` for subsequently checked subresults): Lemma 5.2, the limit clause of Proposition 5.3, Proposition 5.7, Examples 5.8 and 5.9, Remark 5.5, the case of infinite detection time in Proposition 6.3 and the fixed-point remark after it, Proposition 6.4, Remark 7.2, the maxima for rank exactly $r$ after Proposition 7.5, Proposition 8.7, the second half of Observation 8.2, and the census in Proposition 8.5; the receipt table states which finite instances each script covers.
 
 | Result | File | Lean names (in namespace `LikelyAllowed`) |
 |:--|:--|:--|

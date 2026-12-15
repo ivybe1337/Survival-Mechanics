@@ -1,0 +1,20 @@
+{
+  "version": "cover-v1",
+  "goal": "blocked_CP",
+  "op": "AND",
+  "roles": [
+    "x1",
+    "x2"
+  ],
+  "rule": [
+    1,
+    2
+  ],
+  "parents": [],
+  "evidence": [
+    "cover-v1/source/even",
+    "cover-v1/source/odd"
+  ],
+  "validation_accuracy": 1.0,
+  "status": "validated"
+}

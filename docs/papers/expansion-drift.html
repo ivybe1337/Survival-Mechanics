@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>When Expansion Changes the Old Odds</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<nav class="release-nav"><a href="../index.html">Survival Mechanics</a><a href="../research.html">Research library</a><a href="https://github.com/ivybe1337/Possibility-Mechanics">Repository</a></nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#when-expansion-changes-the-old-odds"
+id="toc-when-expansion-changes-the-old-odds">When expansion changes the
+old odds</a>
+<ul>
+<li><a href="#d1.-an-exact-radius-with-two-possible-old-distributions"
+id="toc-d1.-an-exact-radius-with-two-possible-old-distributions">D1. An
+exact radius with two possible old distributions</a></li>
+<li><a href="#consequences-and-limits"
+id="toc-consequences-and-limits">Consequences and limits</a></li>
+<li><a href="#verification" id="toc-verification">Verification</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="when-expansion-changes-the-old-odds">When expansion changes the
+old odds</h1>
+<p>Research supplement to The Possibility Expansion v0.2 §5.1 • 14
+December 2026</p>
+<h2 id="d1.-an-exact-radius-with-two-possible-old-distributions">D1. An
+exact radius with two possible old distributions</h2>
+<p>Take disjoint finite blocks S and B with k = |B| ≥ 2. Two regimes
+have old subprobability vectors a and b, respectively of masses 1−l and
+1−u, with 0 ≤ l ≤ u ≤ 1. The new block receives the remaining mass in
+any allocation. Forecasts may be any law on the union. Loss is half the
+sum of absolute coordinate errors.</p>
+<p>Write cᵢ = min(aᵢ,bᵢ) and d = 1−Σcᵢ. Then u ≤ d ≤ 1. <strong>All
+dependence of the minimax value on the old vectors factors through
+d.</strong> Constructing the forecast still needs the vectors. The least
+achievable worst loss is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>,</mo><mfrac><mrow><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><mi>k</mi></mfrac><mo>,</mo><mfrac><mrow><mi>d</mi><mo>−</mo><mi>l</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R=\max\left\{\frac d2,\frac{d+(k-2)u}{k},\frac{d-l+(k-1)u}{k+1}\right\}.</annotation></semantics></math></p>
+<p>Lean statement Drift.minimax proves existence at every budget exactly
+when that budget is at least R. Drift.endpoint gives an exact test for
+every optimal forecast by setting the budget to R. For each regime (a,l)
+and (b,u), the old overlap plus the smaller of its new mass and the
+forecast’s least new coordinate must be at least 1−R. This describes all
+optimizers without assuming symmetry.</p>
+<p><strong>Necessity.</strong> Let m be the smallest new forecast
+coordinate. A point allocation there minimizes new overlap, since for
+any law v, min(qⱼ,e vⱼ) ≥ vⱼ min(m,e). The two old overlaps together are
+at most 1−km+Σcᵢ by the coordinatewise minimum inequality. A budget r
+thus requires</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi><mo>≥</mo><mi>d</mi><mo>+</mo><mi>k</mi><mi>m</mi><mo>−</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>≥</mo><mi>u</mi><mo>−</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">2r\ge d+km-\min(m,l)-\min(m,u),\qquad m\ge u-r.</annotation></semantics></math></p>
+<p>Bounding the minima by m,m gives both the first and second terms
+using m ≥ 0 and m ≥ u−r. Bounding them by l,m gives the third.</p>
+<p><strong>Attainment.</strong> Set m=max(0,u−R), x=d−R−min(m,l),
+y=d−R−m. The three bounds give x+y+km ≤ d by splitting at m=0 and m=l.
+Also 0 ≤ x ≤ d−l and 0 ≤ y ≤ d−u. Start with c, add x in proportion to
+a−c and y in proportion to b−c. Use zero for a zero residual. Spread
+d−x−y uniformly over B. Both overlap tests pass. This argument includes
+ties and zero masses.</p>
+<h2 id="consequences-and-limits">Consequences and limits</h2>
+<ul>
+<li>Under fixed old odds d=u. The formula reduces to the earlier
+interval result. More generally coordinatewise b ≤ a suffices. For two
+new points, l=u=1/4, a=(3/4,0), b=(0,3/4), the fixed-odds answer 1/8
+fails. The actual radius is 1/2. Keeping only the new mass loses
+information.</li>
+<li>Optimal forecasts need not be unique. For a=(1/2,1/2), b=(0,0), l=0,
+u=1, k=2, every split of 1/3 on the old block with 1/3 on each new point
+passes. These examples are hand deductions.</li>
+<li>Convex mixing of the two regimes preserves the answer by convexity
+of absolute loss and inclusion of both endpoints. This corollary is on
+paper. Arbitrary intermediate drift is excluded. Even identical
+endpoints with l=u=0 have zero radius while adding a disjoint third old
+law gives radius 1/2. For k=1 there are just two targets, giving (d−l)/2
+by midpoint and triangle inequality. The Lean result explicitly requires
+k ≥ 2.</li>
+<li>The decisive next test for multiple regimes is whether pairwise
+radii suffice. They fail already for three disjoint old point masses and
+no new mass. Each pair costs 1/2, the triple costs 2/3 by the
+least-coordinate argument. Higher intersections matter.</li>
+<li>No claim of priority. The overlap identity is classical (see <a
+href="https://nowak.ece.wisc.edu/SLT14/lecture21.pdf">Scheffé
+identity</a>). The proposed contribution is the specialized three-term
+solution under drift. General polyhedral center theory may subsume it.
+No inference about learning or cognition follows.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<p>Run with the pinned toolchain and manifest from this directory. Use
+lake exe cache get, lake build, lake env lean FullAudit.lean, lake env
+bash replay.sh, then python validate.py with NumPy and SciPy. The replay
+script excludes the legacy print driver Audit.lean. The new module was
+replayed separately in drift.log. The first interrupted replay crashed
+during toolchain installation. The rerun is in replay.log. This uses the
+same Lean kernel. The audit checks project theorem dependencies against
+propext, Classical.choice and Quot.sound. Counts include generated
+declarations. Linter warnings remain. The LP independently enumerates
+events and endpoint vertices and optimizes over unrestricted laws, then
+tests the explicit construction. Numerical tests are not proofs.</p>
+<p>The package uses the recovered working tree, including ExactRank,
+Defect and Regret. Only Drift.lean and its root import are new proof
+work here. Existing modules were rechecked, without claiming formal
+coverage of every manuscript statement. The most important unresolved
+bridge is whether an actual reporting state realizes both complete
+families. If it only bounds them externally, only the upper guarantee
+transfers.</p>
+</body>
+</html>

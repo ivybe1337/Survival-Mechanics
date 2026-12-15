@@ -1,0 +1,7 @@
+{
+  "seed": 20261214,
+  "posets": 51,
+  "weighted_filter_pair_checks": 31880,
+  "greedy_selection_checks": 459,
+  "status": "PASS"
+}

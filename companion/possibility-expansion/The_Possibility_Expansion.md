@@ -1,13 +1,18 @@
-# _The Possibility Expansion_
-## _The Evolution of Admissible Futures and the Necessity of Prediction_
-##### Joshua Matthew Carter — Independent researcher
-##### December 11, 2026 
-##### Working manuscript v0.1
-----
+---
+title: "The Possibility Expansion"
+subtitle: "The Evolution of Admissible Futures and the Necessity of Prediction"
+author: "Joshua Matthew Carter, Independent researcher"
+date: "Version 0.2 — research revision candidate, 13 December 2026"
+---
+
+
+## Release verification status — 14 December 2026
+
+The December 14 migration targets Lean 4.36.0 and matching Mathlib. The expansion–drift–multi-regime dependency chain compiled in 6,381 Lake jobs and 96 theorem declarations (including generated auxiliaries) passed the standard-axiom audit. These are not full-repository counts. The new mandatory-feasibility and supermodularity results have displayed mathematical proofs; independently regenerated R9 and R10 receipts are included. The complete kernel-coverage boundary is recorded in the release verification ledger. A finite check is not a general theorem proof.
 
 # Abstract
 
-Knowing what is likely is not knowing what is allowed. But knowing what is allowed does not settle a more primitive question: when is knowing what is likely necessary? In *Likely and Allowed* [1], I separated the predictive state of a stochastic process from the residual state of a declared admissibility rule and characterized their joint reporting state. Here I study the evolution of the domain on which such predictions are made. Under identical governing conditions, possibility and admissibility are the same predicate; their distinction is operational and boundary-relative, not an assertion of two independent kinds of existence. I distinguish the space of feasible continuations, a nonnegative weighting on that space, and its normalized probability law. I prove exact criteria for probability-independent resolution of objectives, a sharp linear information requirement for expected-value reports, and a displacement identity for probability laws induced by changing feasible domains under a common reference measure. The latter separates expansion, contraction, and replacement and extends the signed asymmetry coordinate of Recursive Asymmetric Duality beyond pure conditioning. I give a sharp minimax bound for forecasting newly admitted outcomes when their total mass is known but their allocation is not. Finally, I formalize the feedback from possibility through probability-dependent selection to subsequent possibility, distinguish refinement of knowledge from changes in reachable states, and demonstrate an explicit obstruction to self-consistent admissibility. A two-boundary construction identifies the exact conditions under which future constraints can resolve present possibilities without predicting a realized future. These results motivate a research program in selective prediction; they do not establish physical retrocausality, a new law of conservation, or an empirical advantage for a cognitive architecture.
+Knowing what is likely is not knowing what is allowed. But knowing what is allowed does not settle a more primitive question: when is knowing what is likely necessary? In *Likely and Allowed* [1], I separated the predictive state of a stochastic process from the residual state of a declared admissibility rule and characterized their joint reporting state. Here I study the evolution of the domain on which such predictions are made. Under identical governing conditions, possibility and admissibility are the same predicate; their distinction is operational and boundary-relative, not an assertion of two independent kinds of existence. I distinguish the space of feasible continuations, a nonnegative weighting on that space, and its normalized probability law. I prove exact criteria for probability-independent resolution of objectives, a sharp linear information requirement for expected-value reports, and a displacement identity for probability laws induced by changing feasible domains under a common reference measure. The latter separates expansion, contraction, and replacement and extends the signed asymmetry coordinate of Recursive Asymmetric Duality beyond pure conditioning. I give a sharp minimax bound for forecasting newly admitted outcomes when their total mass is known but their allocation is not. Finally, I formalize the feedback from possibility through probability-dependent selection to subsequent possibility, distinguish refinement of knowledge from changes in reachable states, and demonstrate an explicit obstruction to self-consistent admissibility. A two-boundary construction identifies the exact conditions under which future constraints can resolve present possibilities without predicting a realized future. An interval-valued expansion mass admits an exact minimax hedge, and the revised main paper supplies a complementary certified-feasibility optimization based on a corrected antichain width. These results motivate a research program in selective prediction; they do not establish physical retrocausality, a new law of conservation, or an empirical advantage for a cognitive architecture.
 
 **Keywords:** possibility; admissibility; predictive necessity; residual state; support dynamics; computational mechanics; conditional probability; reflexive prediction; Recursive Asymmetric Duality.
 
@@ -230,6 +235,18 @@ The result identifies when the appearance of unknown futures actually creates a 
 
 Theorem 5.1 applies elementary simplex minimax geometry, related to the deletion bounds in [1]. Its contribution here is the expansion-specific formulation with a fixed retained conditional law and prescribed new mass. Priority over existing robust-probability results has not been established. If the retained-odds hypothesis fails or $e$ is itself unknown, the family (8) must be enlarged and the bound need not remain valid.
 
+
+## 5.1. Uncertain total mass: sharp interval minimax extension
+
+Suppose $p$ is a known law on a nonempty finite old domain $S$, and a disjoint new domain $B$ has $k\ge1$ points. The candidate laws are $(1-e)p$ on $S$ and $e\nu$ on $B$, with $0\le l\le e\le u\le1$ and arbitrary probability law $\nu$ on $B$. Under total variation loss, with unrestricted forecast laws on $S\cup B$, the exact minimax radius and an optimal new-domain mass are
+
+$$R=\max\{u(1-1/k),(ku-l)/(k+1)\},\qquad h^*=\min\{u,k(u+l)/(k+1)\}.$$
+
+Use $(1-h^*)p$ on $S$ and distribute $h^*/k$ to each new point. The transition between branches occurs at $u=kl$. To prove this, let any forecast have mass $h$ on $B$. At least one new point has mass at most $h/k$; taking $e=u$ and concentrating there gives loss at least $u-h/k$. Taking $e=l$ gives loss at least $h-l$ on event $B$. The maximum is at least their weighted average with weights $k/(k+1)$ and $1/(k+1)$, namely $(ku-l)/(k+1)$. At $e=u$ the fixed-mass lower bound is $u(1-1/k)$; alternatively, when $h\le u$ the singleton bound implies it, and when $h>u$ the overlap with a vertex target is at most $1-h+h/k$, so the loss is at least $h(1-1/k)\ge u(1-1/k)$. For the proposed forecast, overlap on $S$ is $1-\max(h,e)$, and on $B$ is at least $\min(h/k,e)$, by bounding each overlap term below by $\nu_i\min(h/k,e)$. Thus the loss is at most $\max(h,e)-\min(h/k,e)\le\max(h-l,u-h/k)$ for $0\le h\le u$. Substituting $h=h^*$ yields the lower bound exactly. This proves minimaxity. If $k=1$, the result reduces to the interval midpoint; if $l=u$, it reduces to the fixed-mass result.
+
+For $k=2$, $l=1/4$, $u=1$, the forecast places $1/6$ on the old domain and $5/12$ on each new point; its worst-case loss is $7/12$. The archived December 13 Lean package contains `IntervalExpansion.interval_minimax` and an independent 126-case linear-programming receipt. Those are recovered validation records, not a new replay in this revision. The result assumes unchanged old relative odds and arbitrary allocation on the new block. If the statistic fiber is smaller, only the upper bound transfers without a new lower-bound argument. The geometry may be subsumed by earlier results on total-variation centers of credal sets; priority remains open.
+
+
 # 6. The evolution of possibility
 
 ## 6.1. Epistemic refinement versus temporal expansion
@@ -409,6 +426,14 @@ Consider an agent that has a sound possibility set $S$ and a family of objective
 
 The hypothesis is that such selective inference can improve resource-adjusted reasoning when many objectives are constant on large feasible domains or depend on few probability coordinates. It is not a universal theorem of intelligence. Certification can be harder than prediction, sound constraints may be unavailable, and a generic predictor may already learn an equivalent sufficient statistic. Evaluation must include the cost of proving that a forecast can be omitted.
 
+
+## 9.3. Mandatory feasible domains and certificate-budget reduction
+
+The distinction between epistemic refinement and changed reachability has an additional quantitative consequence when configurations are finite sets of commitments and the feasibility rule is down-closed. For a fixed rank $r$, let $D$ be the currently certified feasible ideal with a rank-$r$ witness. In the revised *Likely and Allowed*, Sections 7.6–7.8, the maximal number of minimal exclusions in any rank-$r$ completion is exactly the width of the poset of sets of size at most $r+1$ outside $D$. This is not simply a central-layer count: for arbitrary mandatory feasible configurations a restricted-shadow correction is necessary. The companion receipt enumerates 7,774 ideals; on five commitments, 997 of 7,580 violate the central-layer estimate, and 205 even violate the largest-layer estimate.
+
+The completion width is decreasing and supermodular on mandatory ideals sharing a fixed rank witness. The proof uses a redistribution of two maximizing antichains into an antichain in the union of their upward-closed complements and another in their intersection, preserving total cardinality. Therefore for a set $S$ of soundly certifiable additions, the reduction in worst-case certificate count $g(S)=W_r(D)-W_r(D_S)$ is monotone submodular. A greedy cardinality-budget policy inherits the classical $1-1/e$ approximation bound for this particular objective. This is a deterministic, structural alternative to probability-based evidence prioritization: probability may propose candidates, but an admission still requires a sound certificate. The optimization does not resolve an unknown feasibility oracle, change the underlying rule, measure proof length, or demonstrate practical efficiency. Changing the rank cap or introducing false admissions invalidates the argument. The full theorem, proof, dual certificates and independent finite tests are given in the revised main paper. The new Lean formalization is pending; archived earlier Lean validation does not cover it.
+
+
 # 10. Geometric extensions: hypotheses, not premises
 
 The recursive structure motivates a separate question about the geometry of informational transport. In ongoing RAD and Survival Mechanics research, I consider complementary operations on a shared evolving state and investigate what information is lost when their dynamics are projected into a smaller representation. Neither the algebra nor the topology is necessary for Theorems 3.1–8.1.
@@ -464,7 +489,7 @@ The proposed research direction is an intelligence that tracks not only what can
 
 # References
 
-1. Carter, J. M. (2026). *Likely and Allowed: The Joint State of Prediction and Admissibility*. Zenodo, version 1.0. [doi:10.5281/zenodo.24093939](https://doi.org/10.5281/zenodo.24093939). Repository: [Survival Mechanics](https://github.com/ivybe1337/Survival-Mechanics).
+1. Carter, J. M. (2026). *Likely and Allowed: The Joint State of Prediction and Admissibility*. Zenodo, version 1.0. [doi:10.5281/zenodo.24093939](https://doi.org/10.5281/zenodo.24093939). Repository: [Survival Mechanics](https://github.com/ivybe1337/Possibility-Mechanics).
 2. Shalizi, C. R., & Crutchfield, J. P. (2001). Computational mechanics: Pattern and prediction, structure and simplicity. *Journal of Statistical Physics*, 104. [Preprint](https://arxiv.org/abs/cond-mat/9907176).
 3. Littman, M. L., Sutton, R. S., & Singh, S. (2001). Predictive representations of state. *Advances in Neural Information Processing Systems 14*. [Proceedings](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html).
 4. Cimatti, A., Roveri, M., & Traverso, P. (1998). Strong planning in non-deterministic domains via model checking. *AIPS 1998*. [Proceedings record](https://research.aimagazine.org/Library/AIPS/1998/aips98-005.php).
@@ -476,4 +501,7 @@ The proposed research direction is an intelligence that tracks not only what can
 
 # Appendix A. Verification
 
-Every result here has a text proof. The script `verify_possibility_expansion.py` checks in exact rational arithmetic the displacement identity and the signed-turnover formula on every pair of domains over a four-point carrier with weights in $\{0,1,2,3\}$, odds preservation and the support condition of Proposition 4.3, the table of Section 4.3, the identities of Section 4.2 with and without a regularizer, the minimax value of Theorem 5.1 against vertex and interior allocations, Examples 3.2, 3.6, 5.3, 6.3 and 6.4, the threshold obstruction of Corollary 7.2, the two-boundary messages of Theorem 8.1 against path enumeration on 300 random supports, and the projected-commutator identity and quaternion holonomies of Section 10. None of the general theorems here is formalized in Lean. The Lean count of [1] covers that paper only.
+**Revision coverage.** The December 13 recovered Lean baseline has a repaired companion proof module, interval-mass minimax proof and additional interfaces; see `lean/COVERAGE.md` for the partial statement map and archived checks. New Section 9.3 refers to mathematically proved and independently finite-tested results in the revised main paper; these are not freshly Lean-verified. The current revision does not claim a complete machine-checked manuscript.
+
+
+Every result here has a text proof. The script `verify_possibility_expansion.py` checks in exact rational arithmetic the displacement identity and the signed-turnover formula on every pair of domains over a four-point carrier with weights in $\{0,1,2,3\}$, odds preservation and the support condition of Proposition 4.3, the table of Section 4.3, the identities of Section 4.2 with and without a regularizer, the minimax value of Theorem 5.1 against vertex and interior allocations, Examples 3.2, 3.6, 5.3, 6.3 and 6.4, the threshold obstruction of Corollary 7.2, the two-boundary messages of Theorem 8.1 against path enumeration on 300 random supports, and the projected-commutator identity and quaternion holonomies of Section 10. The original v0.1 draft had no checked Lean companion. The recovered December 13 baseline includes a subsequently compiled companion module and partial extensions, as mapped in `lean/COVERAGE.md`. The new mandatory-feasibility extension has not yet been freshly kernel-checked.

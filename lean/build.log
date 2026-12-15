@@ -1,20 +1,441 @@
-✔ [1947/1965] Built LikelyAllowed.Residual (3.1s)
-✔ [1948/1965] Built LikelyAllowed.Certificates (5.1s)
-✔ [1949/1965] Built LikelyAllowed.Joint (4.9s)
-✔ [1950/1965] Built LikelyAllowed.Canonical (5.0s)
-✔ [1951/1965] Built LikelyAllowed.Moore (5.1s)
-✔ [1952/1965] Built LikelyAllowed.Predictive (5.0s)
-✔ [1953/1965] Built LikelyAllowed.Nondet (5.1s)
-✔ [1954/1965] Built LikelyAllowed.Conditioned (3.8s)
-✔ [1955/1965] Built LikelyAllowed.Decisions (4.0s)
-✔ [1956/1965] Built LikelyAllowed.ShortFutures (6.8s)
-✔ [1957/1965] Built LikelyAllowed.Independence (5.8s)
-✔ [1958/1965] Built LikelyAllowed.Succinct (10s)
-✔ [1959/1965] Built LikelyAllowed.Lookahead (5.6s)
-✔ [1960/1965] Built LikelyAllowed.Planning (8.5s)
-✔ [1961/1965] Built LikelyAllowed.Exactness (4.1s)
-✔ [1962/1965] Built LikelyAllowed.KilledSeries (2.8s)
-✔ [1963/1965] Built LikelyAllowed.Support (4.1s)
-✔ [1964/1965] Built LikelyAllowed (2.4s)
-Build completed successfully (1965 jobs).
-BUILD_EXIT 0
+⚠ [3106/3148] Replayed LikelyAllowed.PossibilityExpansion
+warning: LikelyAllowed/PossibilityExpansion.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: LikelyAllowed/PossibilityExpansion.lean:110:65: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LikelyAllowed/PossibilityExpansion.lean:124:39: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:124:52: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:125:5: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:125:28: missing space in the source
+
+This part of the code
+  'a+c) (ht'
+should be written as
+  'a + c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/PossibilityExpansion.lean:125:43: missing space in the source
+
+This part of the code
+  'b+c) :'
+should be written as
+  'b + c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/PossibilityExpansion.lean:130:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:133:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:139:56: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:140:5: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:140:28: missing space in the source
+
+This part of the code
+  'a+c) (ht'
+should be written as
+  'a + c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/PossibilityExpansion.lean:140:43: missing space in the source
+
+This part of the code
+  'b+c) :'
+should be written as
+  'b + c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/PossibilityExpansion.lean:151:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:153:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:157:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:163:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:165:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:169:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:184:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:192:44: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:281:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LikelyAllowed/PossibilityExpansion.lean:282:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LikelyAllowed/PossibilityExpansion.lean:291:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LikelyAllowed/PossibilityExpansion.lean:347:0: `expansion_minimax` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/PossibilityExpansion.lean:386:0: `objective_interpolation` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/PossibilityExpansion.lean:406:47: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: LikelyAllowed/PossibilityExpansion.lean:463:0: 'PossibilityExpansion.support_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:464:0: 'PossibilityExpansion.turnover_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:465:0: 'PossibilityExpansion.expansion_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:466:0: 'PossibilityExpansion.report_minimal' does not depend on any axioms
+info: LikelyAllowed/PossibilityExpansion.lean:468:0: 'PossibilityExpansion.conditioning_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:469:0: 'PossibilityExpansion.objective_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:470:0: 'PossibilityExpansion.probability_free_resolution' depends on axioms: [propext, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:471:0: 'PossibilityExpansion.signed_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:472:0: 'PossibilityExpansion.rad_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:473:0: 'PossibilityExpansion.rad_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:474:0: 'PossibilityExpansion.expect_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:475:0: 'PossibilityExpansion.expect_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:476:0: 'PossibilityExpansion.objective_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LikelyAllowed/PossibilityExpansion.lean:477:0: 'PossibilityExpansion.fixed_coordinate_refinement' does not depend on any axioms
+info: LikelyAllowed/PossibilityExpansion.lean:478:0: 'PossibilityExpansion.report_right' depends on axioms: [propext]
+⚠ [3107/3148] Replayed LikelyAllowed.FiniteExtensions
+warning: LikelyAllowed/FiniteExtensions.lean:183:0: `uniform_optimal_iff` does not use the following hypothesis in its type:
+  • [DecidableEq X] (#4)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [3108/3148] Replayed LikelyAllowed.IntervalExpansion
+warning: LikelyAllowed/IntervalExpansion.lean:28:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/IntervalExpansion.lean:80:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LikelyAllowed/IntervalExpansion.lean:115:0: `interval_minimax` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [3120/3148] Replayed LikelyAllowed.ExactRank
+warning: LikelyAllowed/ExactRank.lean:169:58: missing space in the source
+
+This part of the code
+  '(r+1) (mid'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/ExactRank.lean:183:66: missing space in the source
+
+This part of the code
+  '(R.card+1) (mid'
+should be written as
+  '(R.card + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3121/3148] Replayed LikelyAllowed.Defect
+warning: LikelyAllowed/Defect.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3122/3148] Replayed LikelyAllowed.Regret
+warning: LikelyAllowed/Regret.lean:6:0: `vertex_test` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#4)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [3133/3148] Replayed LikelyAllowed.LinearReport
+warning: LikelyAllowed/LinearReport.lean:78:0: automatically included section variable(s) unused in theorem `LinearReport.attain`:
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3136/3148] Replayed LikelyAllowed.DecemberExtensions
+warning: LikelyAllowed/DecemberExtensions.lean:78:36: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LikelyAllowed/DecemberExtensions.lean:81:6: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/DecemberExtensions.lean:81:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LikelyAllowed/DecemberExtensions.lean:139:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: LikelyAllowed/DecemberExtensions.lean:158:69: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: LikelyAllowed/DecemberExtensions.lean:194:17: missing space in the source
+
+This part of the code
+  'c*d*sp*sn'
+should be written as
+  'c * d'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/DecemberExtensions.lean:194:22: missing space in the source
+
+This part of the code
+  'c*d*sp*sn ≠'
+should be written as
+  'sp * sn'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/DecemberExtensions.lean:195:16: missing space in the source
+
+This part of the code
+  'c*sp*dn)'
+should be written as
+  'c * sp'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/DecemberExtensions.lean:195:19: missing space in the source
+
+This part of the code
+  'c*sp*dn) (hn'
+should be written as
+  'sp * dn)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/DecemberExtensions.lean:195:37: missing space in the source
+
+This part of the code
+  'sn*(1+d*dp))'
+should be written as
+  'sn * (1'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/DecemberExtensions.lean:195:40: missing space in the source
+
+This part of the code
+  'sn*(1+d*dp))'
+should be written as
+  '(1 + d'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3137/3148] Replayed LikelyAllowed.Converse
+warning: LikelyAllowed/Converse.lean:35:4: Unused tactic linter: `all_goals
+  first
+  | exact min_le_left _ _
+  | exact min_le_right _ _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/Converse.lean:35:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LikelyAllowed/Converse.lean:46:4: `simp [killedSeries, bit, hv] at hz` is a flexible tactic modifying `hz`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: LikelyAllowed/Converse.lean:46:4: Try this:
+  [apply] simp only [Bool.true_eq_false] at hz
+info: LikelyAllowed/Converse.lean:47:4: `exact False.elim (he.ne' hz)`
+uses `hz`, which was modified by the flexible tactic `simp` on line 46!
+warning: LikelyAllowed/Converse.lean:65:21: missing space in the source
+
+This part of the code
+  '(n+1) ='
+should be written as
+  '(n + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [3138/3148] Replayed LikelyAllowed.Interfaces
+warning: LikelyAllowed/Interfaces.lean:13:61: This simp argument is unused:
+  Matrix.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3139/3148] Replayed LikelyAllowed.TwoBoundary
+warning: LikelyAllowed/TwoBoundary.lean:72:0: automatically included section variable(s) unused in theorem `LikelyAllowed.TwoBoundary.joint_support`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/TwoBoundary.lean:72:0: `joint_support` does not use the following hypothesis in its type:
+  • [Fintype X] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [3140/3148] Replayed LikelyAllowed.HMMWitness
+warning: LikelyAllowed/HMMWitness.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [3146/3148] Built LikelyAllowed.Drift (4.5s)
+warning: LikelyAllowed/Drift.lean:12:0: automatically included section variable(s) unused in theorem `Drift.endpoint`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/Drift.lean:13:37: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/Drift.lean:12:0: `endpoint` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:13:32: missing space in the source
+
+This part of the code
+  '1-e) (he'
+should be written as
+  '1 - e)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:45:0: automatically included section variable(s) unused in theorem `Drift.lower`:
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/Drift.lean:45:0: `lower` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:46:22: missing space in the source
+
+This part of the code
+  '1-u) (hd'
+should be written as
+  '1 - u)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:46:56: missing space in the source
+
+This part of the code
+  '1-d)
+ '
+should be written as
+  '1 - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:128:0: `minimax` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:129:22: missing space in the source
+
+This part of the code
+  '1-l) (hb'
+should be written as
+  '1 - l)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:129:44: missing space in the source
+
+This part of the code
+  '1-u)
+ '
+should be written as
+  '1 - u)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:132:34: missing space in the source
+
+This part of the code
+  '1-d)
+ '
+should be written as
+  '1 - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:178:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/Drift.lean:196:0: unclosed sections or namespaces; expected: '
+
+end
+
+end Drift'
+
+Note: This linter can be disabled with `set_option linter.style.missingEnd false`
+✔ [3147/3148] Built LikelyAllowed (2.5s)
+Build completed successfully (3148 jobs).

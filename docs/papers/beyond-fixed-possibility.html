@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Joshua Matthew Carter Independent researcher" />
+  <title>Beyond Fixed Possibility</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<nav class="release-nav"><a href="../index.html">Survival Mechanics</a><a href="../research.html">Research library</a><a href="https://github.com/ivybe1337/Possibility-Mechanics">Repository</a></nav>
+<header id="title-block-header">
+<h1 class="title">Beyond Fixed Possibility<br />
+Minimax Forecasting Under Multi-Regime Admissibility Drift</h1>
+<p class="author">Joshua Matthew Carter<br />
+Independent researcher</p>
+<p class="date">14 December 2026<br />
+Research supplement, revision candidate 0.2</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>The distinction between predictive and admissibility states in
+<em>Likely and Allowed</em> motivates a second question: how accurately
+can one forecast when a reporting state leaves several possible laws on
+an expanded domain unresolved? The two-regime drift supplement to
+<em>The Possibility Expansion</em> gives a specialized closed-form
+minimax total variation radius. Here we extend the problem to arbitrary
+finite families of old subprobability vectors and new-block masses. We
+prove a symmetry-reduced linear program with a size linear in the number
+of regimes and old coordinates, derive a dual optimality certificate,
+and show that even identical pairwise distances do not determine the
+multi-regime radius. A reporting-fiber theorem characterizes the best
+attainable worst-case forecasting error from a representation, and a
+refinement result distinguishes genuine information recovery from
+externally imposed changes to the target family. These results are
+finite-dimensional, assume unrestricted forecast laws, and do not
+establish an intelligence mechanism or priority over general
+Chebyshev-center theory. Independent numerical implementations agree on
+304 test instances; three new Lean lemmas compiled on Lean 4.36.0, and
+the targeted dependency audit accepted 96 theorem declarations including
+generated auxiliaries. The complete manuscript is not
+kernel-verified.</p>
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#scope-and-relationship-to-earlier-work"
+id="toc-scope-and-relationship-to-earlier-work">Scope and relationship
+to earlier work</a></li>
+<li><a href="#finite-expansion-model"
+id="toc-finite-expansion-model">Finite expansion model</a></li>
+<li><a href="#an-exact-compact-optimization"
+id="toc-an-exact-compact-optimization">An exact compact
+optimization</a></li>
+<li><a href="#dual-certificates-and-limiting-cases"
+id="toc-dual-certificates-and-limiting-cases">Dual certificates and
+limiting cases</a></li>
+<li><a href="#why-pairwise-information-is-insufficient"
+id="toc-why-pairwise-information-is-insufficient">Why pairwise
+information is insufficient</a></li>
+<li><a href="#reporting-fibers-and-remembered-distinctions"
+id="toc-reporting-fibers-and-remembered-distinctions">Reporting fibers
+and remembered distinctions</a></li>
+<li><a href="#what-the-intelligence-hypothesis-would-require"
+id="toc-what-the-intelligence-hypothesis-would-require">What the
+intelligence hypothesis would require</a></li>
+<li><a href="#verification-and-scope-ledger"
+id="toc-verification-and-scope-ledger">Verification and scope
+ledger</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+</ul>
+</nav>
+<p><strong>Keywords:</strong> admissibility; possibility expansion;
+total variation; minimax forecasting; information refinement; Chebyshev
+radius; computational mechanics.</p>
+<h1 id="scope-and-relationship-to-earlier-work">Scope and relationship
+to earlier work</h1>
+<p>The original joint reporting state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>ε</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J(h)=(\varepsilon(h),\kappa(h))</annotation></semantics></math>
+separates the ordinary conditional future law from the residual language
+of a declared admissibility rule <span class="citation"
+data-cites="carter1"></span>. The companion manuscript studies evolving
+domains, predictive necessity, and the effects of newly admitted mass
+<span class="citation" data-cites="carter2"></span>. Its drift
+supplement allows two possible old subprobability vectors rather than
+assuming fixed old odds <span class="citation"
+data-cites="drift"></span>. This work keeps that distinction intact. It
+asks what a forecaster can guarantee when its available report is
+compatible with more than two expansion regimes.</p>
+<p>The word possibility is boundary-relative: a finite outcome carrier
+and the governing rules are specified. A zero probability is not a
+certificate of impossibility. The ambiguity set below describes
+uncertainty about laws on the carrier, not the complete metaphysical or
+logical space of possible outcomes. A report need not be a probability
+measure over regimes. We use worst-case loss, not Bayesian
+averaging.</p>
+<p>The underlying optimization is a relative Chebyshev-center problem in
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+metric. Such centers and their role in optimal recovery are established
+objects <span class="citation" data-cites="pc bv"></span>. The
+contribution proposed here is the particular symmetry reduction, dual
+certificate and reporting interpretation for the expansion family,
+together with explicit counterexamples. Priority is not asserted. This
+supplement does not replace the existing exact-state theorems.</p>
+<h1 id="finite-expansion-model">Finite expansion model</h1>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+be disjoint finite sets, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=|S|\ge0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=|B|\ge1</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>S</mi><mo>⊔</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X=S\sqcup B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta(X)</annotation></semantics></math>
+for its probability simplex. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+be a nonempty finite index set, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">p=|H|</annotation></semantics></math>.
+For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">h\in H</annotation></semantics></math>
+specify
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>h</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">e_h\in[0,1]</annotation></semantics></math>
+and an old subprobability vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>h</mi></msub><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mi>S</mi></msubsup></mrow><annotation encoding="application/x-tex">a_h\in\mathbb R_+^S</annotation></semantics></math>
+satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>e</mi><mi>h</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{mass}\sum_{i\in S}a_{hi}=1-e_h.
+\end{equation}</annotation></semantics></math> Define the regime and
+total ambiguity family by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>h</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>a</mi><mi>h</mi></msub><mo>⊕</mo><msub><mi>e</mi><mi>h</mi></msub><mi>v</mi><mo>:</mo><mi>v</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><munder><mo>⋃</mo><mrow><mi>h</mi><mo>∈</mo><mi>H</mi></mrow></munder><msub><mi>U</mi><mi>h</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{family} U_h=\{a_h\oplus e_h v:v\in\Delta(B)\},\qquad U=\bigcup_{h\in H}U_h.
+\end{equation}</annotation></semantics></math> We assume that
+<em>every</em> allocation of new mass is allowed within each modeled
+regime. A family of only some allocations has a possibly smaller radius.
+The forecaster may choose any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q\in\Delta(X)</annotation></semantics></math>,
+including a mixture that is not itself in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.</p>
+<p>For normalized nonnegative laws, use
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>X</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>X</mi></mrow></munder><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{overlap}d_{\mathrm{TV}}(p,q)=\tfrac12\sum_{i\in X}|p_i-q_i|=1-\sum_{i\in X}\min(p_i,q_i).
+\end{equation}</annotation></semantics></math> The second equality
+follows from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|x-y|=x+y-2\min(x,y)</annotation></semantics></math>
+and normalization. Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>q</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><munder><mi mathvariant="normal">max</mi><mrow><mi>w</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{radius}R(U)=\min_{q\in\Delta(X)}\max_{w\in U}d_{\mathrm{TV}}(q,w).
+\end{equation}</annotation></semantics></math> Both extrema are
+attained:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a finite union of compact simplexes, the loss is continuous, and the
+maximum loss is Lipschitz in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+by the triangle inequality. The simplex of forecasts is nonempty and
+compact. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le R(U)\le1</annotation></semantics></math>.</p>
+<div id="endpt" class="lemma">
+<p><strong>Lemma 1</strong> (Exact worst allocation). <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q\in\Delta(X)</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>q</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow></msub><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">m_q=\min_{j\in B}q_j</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_h(q)=\sum_{i\in S}\min(q_i,a_{hi})</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>w</mi><mo>∈</mo><msub><mi>U</mi><mi>h</mi></msub></mrow></munder><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>O</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>q</mi></msub><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{worst}\max_{w\in U_h}d_{\mathrm{TV}}(q,w)=1-O_h(q)-\min(m_q,e_h).
+\end{equation}</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v\in\Delta(B)</annotation></semantics></math>
+and each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">j\in B</annotation></semantics></math>,
+the inequalities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>v</mi><mi>j</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le v_j\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>m</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">q_j\ge m_q</annotation></semantics></math>
+imply
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>v</mi><mi>j</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>q</mi></msub><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\min(q_j,e_hv_j)\ge v_j\min(m_q,e_h).</annotation></semantics></math>
+Summing gives new-block overlap at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>q</mi></msub><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(m_q,e_h)</annotation></semantics></math>.
+A point law on a coordinate attaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>q</mi></msub><annotation encoding="application/x-tex">m_q</annotation></semantics></math>
+realizes equality, including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>h</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_h=0</annotation></semantics></math>.
+Substitute in <a href="#overlap" data-reference-type="eqref"
+data-reference="overlap">[overlap]</a>. ◻</p>
+</div>
+<p>This also shows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+can be replaced by the finite vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>a</mi><mi>h</mi></msub><mo>⊕</mo><msub><mi>e</mi><mi>h</mi></msub><msub><mi>δ</mi><mi>j</mi></msub><mo>:</mo><mi>h</mi><mo>∈</mo><mi>H</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a_h\oplus e_h\delta_j:h\in H,j\in B\}</annotation></semantics></math>
+or its convex hull without changing the radius. The hull statement
+follows from convexity of TV in its second argument.</p>
+<h1 id="an-exact-compact-optimization">An exact compact
+optimization</h1>
+<div id="lp" class="theorem">
+<p><strong>Theorem 2</strong> (Multi-regime overlap program). <em>The
+radius <a href="#radius" data-reference-type="eqref"
+data-reference="radius">[radius]</a> is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>V</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">1-V^*</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>*</mo></msup><annotation encoding="application/x-tex">V^*</annotation></semantics></math>
+is the optimum of the following linear program. All variables are
+nonnegative.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mtext mathvariant="normal">maximize </mtext><mspace width="0.333em"></mspace></mrow></mtd><mtd columnalign="left" style="text-align: left"><mi>V</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"></mtd><mtd columnalign="right" style="text-align: right"></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mtext mathvariant="normal">subject to </mtext><mspace width="0.333em"></mspace></mrow></mtd><mtd columnalign="left" style="text-align: left"><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>+</mo><mi>k</mi><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"></mtd><mtd columnalign="right" style="text-align: right"></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>z</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>≤</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>≤</mo><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>∈</mo><mi>H</mi><mo>,</mo><mi>i</mi><mo>∈</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>t</mi><mi>h</mi></msub><mo>≤</mo><mi>m</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>t</mi><mi>h</mi></msub><mo>≤</mo><msub><mi>e</mi><mi>h</mi></msub></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>∈</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>V</mi><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>z</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mi>h</mi></msub></mtd><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>∈</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd><mtd columnalign="right" style="text-align: right"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{alignat}
+{3}
+\text{maximize }&amp; V &amp;&amp; &amp;\label{lpobj}\\
+\text{subject to }&amp;\sum_i q_i+km=1,&amp;&amp;&amp;\label{lpnorm}\\
+&amp;z_{hi}\le q_i,\quad z_{hi}\le a_{hi} &amp;&amp;(h\in H,i\in S),&amp;\label{lpold}\\
+&amp;t_h\le m,\quad t_h\le e_h&amp;&amp;(h\in H),&amp;\label{lpnew}\\
+&amp;V\le\sum_i z_{hi}+t_h&amp;&amp;(h\in H).&amp;\label{lpbudget}
+\end{alignat}</annotation></semantics></math> An optimal forecast is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+on each new coordinate. Every feasible solution supplies a forecast with
+worst loss at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">1-V</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Given any forecast, replace all new coordinates by
+their common mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow></msub><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">m=k^{-1}\sum_{j\in B}q_j</annotation></semantics></math>.
+This preserves the old block and normalization, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><msub><mi>m</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">m\ge m_q</annotation></semantics></math>.
+Lemma <a href="#endpt" data-reference-type="ref"
+data-reference="endpt">1</a> shows that no regime loss increases. Hence
+some optimal forecast has uniform new coordinates. For such a forecast,
+the attainable overlap in regime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_i\min(q_i,a_{hi})+\min(m,e_h)</annotation></semantics></math>.
+Constraints <a href="#lpold" data-reference-type="eqref"
+data-reference="lpold">[lpold]</a>–<a href="#lpbudget"
+data-reference-type="eqref" data-reference="lpbudget">[lpbudget]</a> are
+equivalent to requiring this overlap to be at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>:
+the forward direction follows by summing the bounds and the reverse by
+choosing each auxiliary variable equal to its corresponding minimum.
+Maximizing the common overlap is equivalent to minimizing the worst TV
+loss. Feasibility and attainment follow from the simplex and bounded
+overlaps. All arguments apply when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is empty,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>,
+or masses vanish. ◻</p>
+</div>
+<p>The compact formulation uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>+</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n+2+p(n+1)</annotation></semantics></math>
+scalar variables, one normalization equality and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(2n+3)</annotation></semantics></math>
+inequalities (not counting nonnegativity). It avoids the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">pk</annotation></semantics></math>
+separate vertex constraints of a direct absolute-value LP, which uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>p</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n+k+1+pk(n+k)</annotation></semantics></math>
+variables with one error variable per vertex coordinate. These are
+formulation-size comparisons, not measured runtime claims. The
+equal-coordinate forecast is a canonical <em>choice</em> of symmetry,
+not a uniqueness theorem.</p>
+<div id="all" class="corollary">
+<p><strong>Corollary 3</strong> (All forecast certificates). <em>For an
+unrestricted forecast
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+a tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r\in[0,1]</annotation></semantics></math>
+is feasible exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>q</mi></msub><mo>,</mo><msub><mi>e</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">O_h(q)+\min(m_q,e_h)\ge1-r</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">h\in H</annotation></semantics></math>.
+Setting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=R(U)</annotation></semantics></math>
+characterizes all optimal forecasts, including nonsymmetric
+ones.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take the maximum over regimes in Lemma <a
+href="#endpt" data-reference-type="ref"
+data-reference="endpt">1</a>. ◻</p>
+</div>
+<h1 id="dual-certificates-and-limiting-cases">Dual certificates and
+limiting cases</h1>
+<div id="dual" class="theorem">
+<p><strong>Theorem 4</strong> (Dual overlap certificate). <em>For the
+same input,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>*</mo></msup><annotation encoding="application/x-tex">V^*</annotation></semantics></math>
+equals the minimum of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>h</mi><mo>,</mo><mi>i</mi></mrow></munder><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>e</mi><mi>h</mi></msub><msub><mi>δ</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{dualobj}\eta+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h
+\end{equation}</annotation></semantics></math> over nonnegative
+variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>h</mi></msub><mo>,</mo><msub><mi>β</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mi>h</mi></msub><mo>,</mo><msub><mi>δ</mi><mi>h</mi></msub><mo>,</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">\lambda_h,\beta_{hi},\gamma_{hi},b_h,\delta_h,\eta</annotation></semantics></math>
+subject to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>λ</mi><mi>h</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>β</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><msub><mi>λ</mi><mi>h</mi></msub><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>b</mi><mi>h</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>h</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><msub><mi>λ</mi><mi>h</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>β</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>η</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>b</mi><mi>h</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>k</mi><mi>η</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+\sum_h\lambda_h&amp;=1,\label{d1}\\
+\beta_{hi}+\gamma_{hi}&amp;\ge\lambda_h, &amp; b_h+\delta_h&amp;\ge\lambda_h,\label{d2}\\
+\sum_h\beta_{hi}&amp;\le\eta, &amp;\sum_h b_h&amp;\le k\eta.\label{d3}
+\end{align}</annotation></semantics></math> Any primal feasible value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and dual feasible objective
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+bracket the radius:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mo>≤</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mo>−</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">1-D\le R(U)\le1-V</annotation></semantics></math>.
+Equality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">D=V</annotation></semantics></math>
+certifies optimality.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For a primal feasible solution, multiply <a
+href="#lpbudget" data-reference-type="eqref"
+data-reference="lpbudget">[lpbudget]</a> by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>h</mi></msub><annotation encoding="application/x-tex">\lambda_h</annotation></semantics></math>
+and sum. Use <a href="#d2" data-reference-type="eqref"
+data-reference="d2">[d2]</a>, nonnegativity, then the bounds on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">z,t</annotation></semantics></math>
+to obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>V</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><munder><mo>∑</mo><mrow><mi>h</mi><mo>,</mo><mi>i</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>z</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>h</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>h</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>t</mi><mi>h</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>β</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><mi>m</mi><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>b</mi><mi>h</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>h</mi><mo>,</mo><mi>i</mi></mrow></munder><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>e</mi><mi>h</mi></msub><msub><mi>δ</mi><mi>h</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>η</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>h</mi><mo>,</mo><mi>i</mi></mrow></munder><msub><mi>a</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><msub><mi>γ</mi><mrow><mi>h</mi><mi>i</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>e</mi><mi>h</mi></msub><msub><mi>δ</mi><mi>h</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+ V&amp;\le\sum_{h,i}(\beta_{hi}+\gamma_{hi})z_{hi}+\sum_h(b_h+\delta_h)t_h\\
+ &amp;\le\sum_i q_i\sum_h\beta_{hi}+m\sum_h b_h+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h\\
+ &amp;\le \eta+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h.
+\end{align*}</annotation></semantics></math> For equality of optimal
+values, apply finite LP strong duality to Theorem <a href="#lp"
+data-reference-type="ref" data-reference="lp">2</a>. The multiplier of
+the normalization is initially free, but the dual constraint for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta\ge0</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>.
+The nonnegative variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>h</mi></msub><msub><mi>λ</mi><mi>h</mi></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_h\lambda_h\ge1</annotation></semantics></math>.
+If the sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c&gt;1</annotation></semantics></math>,
+scale every dual variable by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">1/c</annotation></semantics></math>;
+constraints remain feasible, the new sum is one, and the nonnegative
+dual objective cannot increase. Thus the displayed dual has an optimizer
+at the primal value. The primal is feasible and bounded, so the standard
+strong-duality hypotheses hold <span class="citation"
+data-cites="bv"></span>. ◻</p>
+</div>
+<p>For rational inputs both LPs admit rational optimal solutions (finite
+rational linear programming). Exact rational feasible primal and dual
+witnesses with equal objectives can therefore serve as
+solver-independent certificates, checked by arithmetic. The
+floating-point experiment below is not such a certificate for every test
+instance.</p>
+<div id="checks" class="proposition">
+<p><strong>Proposition 5</strong> (Basic consistency checks). <em>If
+there is only one regime,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(U)=e(1-1/k)</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>,
+the problem is an ordinary finite-law TV center problem. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">S=\varnothing</annotation></semantics></math>,
+the radius is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1-1/k</annotation></semantics></math>.
+If all new masses vanish, the radius equals that of the old laws on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In one regime the forecast
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⊕</mo><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">a\oplus(e/k)\mathbf{1}</annotation></semantics></math>
+attains overlap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mo>+</mo><mi>e</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1-e+e/k</annotation></semantics></math>.
+Conversely for old overlap at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>k</mi><mi>m</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(1-km,1-e)</annotation></semantics></math>,
+adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(m,e)</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mo>+</mo><mi>e</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1-e+e/k</annotation></semantics></math>:
+split at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>e</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">m=e/k</annotation></semantics></math>
+and use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>
+each regime has one law. Empty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=1</annotation></semantics></math>
+in all regimes. If all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e=0</annotation></semantics></math>,
+moving forecast mass from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+to any old coordinate cannot decrease any old overlap; nonempty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is forced by normalization. ◻</p>
+</div>
+<p>For two regimes with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>ℓ</mi><mo>≤</mo><mi>u</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le\ell\le u\le1</annotation></semantics></math>,
+old vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d=1-\sum_i\min(a_i,b_i)</annotation></semantics></math>.
+The existing drift theorem <span class="citation"
+data-cites="drift"></span> gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>,</mo><mfrac><mrow><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><mi>k</mi></mfrac><mo>,</mo><mfrac><mrow><mi>d</mi><mo>−</mo><mi>ℓ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\label{closed} R=\max\left\{\frac d2,\frac{d+(k-2)u}{k},\frac{d-\ell+(k-1)u}{k+1}\right\}.
+\end{equation}</annotation></semantics></math> This is not a new
+derivation of the two-regime theorem. Its archived formal statement is ;
+its source and earlier build receipts are in the supplied archive.
+Theorem <a href="#lp" data-reference-type="ref"
+data-reference="lp">2</a> solves the identical optimization with two
+regimes, so by that theorem its optimum agrees with <a href="#closed"
+data-reference-type="eqref" data-reference="closed">[closed]</a>. The
+old radius depends only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d,\ell,u,k</annotation></semantics></math>
+in this special case; a general optimizer requires the vectors
+themselves. No analogous scalar formula is claimed for arbitrary
+families.</p>
+<h1 id="why-pairwise-information-is-insufficient">Why pairwise
+information is insufficient</h1>
+<p>For any nonempty family
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+the triangle inequality gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mi mathvariant="normal">sup</mi><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R(U)\ge \tfrac12\sup_{p,q\in U}d_{\mathrm{TV}}(p,q).</annotation></semantics></math>
+For two point laws their midpoint attains this bound. Three disjoint
+point laws instead have radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>,
+even though every two-law subfamily has radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+The following strengthens that obstruction: even the full matrix of
+pairwise distances does not determine the radius.</p>
+<div id="matrix" class="theorem">
+<p><strong>Theorem 6</strong> (Equal distance matrices, unequal radii).
+<em>There exist two triples of laws on a common finite carrier with all
+three pairwise TV distances equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+whose radii are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>,
+respectively. Thus the pairwise distance matrix, even without
+compression to a maximum, cannot in general determine the
+radius.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Use seven coordinates, padding with zeros when
+necessary. For family A let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p_i=(\delta_0+\delta_i)/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">i=1,2,3</annotation></semantics></math>.
+Each pair differs on the two private coordinates and has distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+For any forecast with mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on coordinate zero, the average overlap across the three laws is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\min(x,1/2)+(1-x)/3\le2/3</annotation></semantics></math>.
+Hence at least one overlap is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>,
+giving radius at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>.
+The forecast
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>δ</mi><mn>0</mn></msub><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>δ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>δ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tfrac12\delta_0+\tfrac16(\delta_1+\delta_2+\delta_3)</annotation></semantics></math>
+attains that radius.</p>
+<p>For family B, take coordinates labeled
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mi>u</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u_1,u_2,u_3,v_1,v_2,v_3,w</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><msub><mi>u</mi><mn>1</mn></msub></msub><mo>+</mo><msub><mi>δ</mi><msub><mi>u</mi><mn>2</mn></msub></msub><mo>+</mo><msub><mi>δ</mi><msub><mi>u</mi><mn>3</mn></msub></msub><mo>+</mo><msub><mi>δ</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">q=(\delta_{u_1}+\delta_{u_2}+\delta_{u_3}+\delta_w)/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>q</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><msub><mi>v</mi><mi>i</mi></msub></msub><mo>−</mo><msub><mi>δ</mi><msub><mi>u</mi><mi>i</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">p_i=q+(\delta_{v_i}-\delta_{u_i})/4</annotation></semantics></math>.
+Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+is a law, every pair has distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+from every law. The diameter lower bound proves optimality. Both
+examples are instances of the expansion model with zero new mass (add a
+common new coordinate if needed). ◻</p>
+</div>
+<p>The obstruction concerns ambient probability-simplex geometry and
+higher-order overlaps, not the number of measured pairwise distances. In
+particular, replacing the family by pairwise two-regime solutions is not
+an exact general algorithm. This is a concrete limitation on any
+proposed compressed reporting statistic.</p>
+<h1 id="reporting-fibers-and-remembered-distinctions">Reporting fibers
+and remembered distinctions</h1>
+<p>The preceding theorem treats an externally specified family of laws.
+To connect this family to a reporting state, fix a finite outcome
+carrier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+a nonempty history set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℋ</mi><annotation encoding="application/x-tex">\mathcal H</annotation></semantics></math>,
+target laws
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>h</mi></msub><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_h\in\Delta(X)</annotation></semantics></math>
+and a deterministic representation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>:</mo><mi mathvariant="script">ℋ</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">\phi:\mathcal H\to Z</annotation></semantics></math>.
+Only nonempty report fibers are considered. Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>P</mi><mi>h</mi></msub><mo>:</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">inf</mi><mrow><mi>q</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><munder><mi mathvariant="normal">sup</mi><mrow><mi>w</mi><mo>∈</mo><msub><mi>U</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U_\phi(z)=\{P_h:\phi(h)=z\},\qquad r_\phi(z)=\inf_{q\in\Delta(X)}\sup_{w\in U_\phi(z)}d_{\mathrm{TV}}(q,w).</annotation></semantics></math>
+This definition permits infinite fibers; a closure has the same supremum
+and the center exists by compactness and continuity. For the original
+predictive state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+at a fixed horizon, the target ordinary future law is constant on its
+fibers. For a different target (e.g., post-expansion law), that
+implication requires a separate assumption. Neither the old predictive
+state nor admissibility alone automatically determines the new
+target.</p>
+<div id="fiber" class="theorem">
+<p><strong>Theorem 7</strong> (Optimal report error and refinement).
+<em>At a fixed report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+the best worst-case error among forecasters depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_\phi(z)</annotation></semantics></math>.
+It is zero if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>h</mi></msub><annotation encoding="application/x-tex">P_h</annotation></semantics></math>
+is constant on the fiber. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\phi&#39;</annotation></semantics></math>
+is a refinement in the sense
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mi>g</mi><mo>∘</mo><msup><mi>ϕ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\phi=g\circ\phi&#39;</annotation></semantics></math>
+for a map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+then for every realized report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>′</mo></msup><annotation encoding="application/x-tex">z&#39;</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><msup><mi>ϕ</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>r</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">r_{\phi&#39;}(z&#39;)\le r_\phi(g(z&#39;)).</annotation></semantics></math>
+If the realized fiber family is exactly <a href="#family"
+data-reference-type="eqref" data-reference="family">[family]</a>,
+Theorem <a href="#lp" data-reference-type="ref"
+data-reference="lp">2</a> computes the exact error. If the realized
+family is merely contained in <a href="#family"
+data-reference-type="eqref" data-reference="family">[family]</a>, its
+radius is only bounded above by that result.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A forecast depending only on a fixed report selects a
+single
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+for its entire fiber, giving the definition of radius. Zero error
+implies all fiber laws equal the attaining center; conversely a
+singleton family is forecast exactly. Refinement implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><msup><mi>ϕ</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>⊆</mo><msub><mi>U</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U_{\phi&#39;}(z&#39;)\subseteq U_\phi(g(z&#39;))</annotation></semantics></math>;
+a supremum over a subset cannot increase for any fixed forecast, and
+taking the infimum preserves this inequality. The same argument applies
+to a modeled superset, with equality guaranteed only for the exact
+family (or another independently proved equality of radii). ◻</p>
+</div>
+<p>The theorem applies to arbitrary static partitions, not only learned
+memory. It does not say that every added memory item is useful, or that
+a learned rule is true. It says what happens when a stored distinction
+genuinely refines the same target family. A strict gain is possible, for
+example when one report confounds two disjoint point laws and a new
+report distinguishes them: radius decreases from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+to zero in both new fibers. It can be zero even with a strict set
+refinement: removing a redundant interior law from a convex segment does
+not change the radius.</p>
+<div id="haus" class="proposition">
+<p><strong>Proposition 8</strong> (Robustness to approximate ambiguity
+models). <em>For nonempty law families
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>W</mi><mo>⊆</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U,W\subseteq\Delta(X)</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_H(U,W)</annotation></semantics></math>
+be their Hausdorff distance in TV, computed with infima (equivalently
+using closures). Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>d</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">|R(U)-R(W)|\le d_H(U,W).</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u\in U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">w\in W</annotation></semantics></math>
+within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">d_H+\epsilon</annotation></semantics></math>.
+The triangle inequality bounds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_{\mathrm{TV}}(q,u)</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow></msub><msub><mi>d</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>d</mi><mi>H</mi></msub><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\sup_{w\in W}d_{\mathrm{TV}}(q,w)+d_H+\epsilon</annotation></semantics></math>.
+Take supremum, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon\downarrow0</annotation></semantics></math>,
+then infimum over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+Exchange the families for the other inequality. ◻</p>
+</div>
+<p>This supplies a conditional error allowance for approximate memory
+representations, if an external Hausdorff guarantee is actually
+available. A missed regime can invalidate an alleged exact radius. A
+false memory can also coarsen or distort the target family. The
+refinement theorem alone offers no guarantee in either situation.</p>
+<h1 id="what-the-intelligence-hypothesis-would-require">What the
+intelligence hypothesis would require</h1>
+<p>The related working handoff <em>Intelligence Through Remembered
+Possibility</em> proposes that reusable relationships enable new
+discoveries, rather than merely recalling outcomes <span
+class="citation" data-cites="rp"></span>. The preceding results supply a
+possible measurement interface, not a proof of that hypothesis. The
+prototype’s observed search savings against enumeration do not establish
+superiority to direct rule learning. In particular, even perfect
+predictive reporting need not imply inexpensive construction of a valid
+solution under a separate computational budget.</p>
+<p>A distinct construction task would fix a verifier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+initial state, operational semantics, and a total resource budget
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+With generators
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+and retained relations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+one can define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\mathcal R_C(G,M)\cap A</annotation></semantics></math>,
+the admissible outcomes constructible under that budget. Adding a usable
+operation at no additional resource cost cannot shrink this set if old
+operations remain usable; that observation alone is not a learning
+theorem. Acquisition, storage, retrieval, execution and verification
+costs must all be charged. An exact separation between two systems with
+equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+but different constructibility requires an explicit model, cost
+convention, and a matched baseline. Those are separate obligations for
+the third paper.</p>
+<p>Suggested falsification tests are a direct learner, a
+library-learning baseline, randomized retrieval, a no-memory control,
+and a causal removal test of a learned relation on held-out tasks. The
+intended chain is a relation helping discover a distinct relation which
+then improves later unseen tasks. Do not infer this from the
+mathematical radius or from a single transfer result.</p>
+<h1 id="verification-and-scope-ledger">Verification and scope
+ledger</h1>
+<p>The accompanying <code>verify.py</code> solves three independently
+encoded LPs with SciPy/HiGHS: the compact primal, its dual, and an
+unrestricted absolute-deviation program over every regime vertex. A
+seeded suite contains 300 randomized inputs and four edge cases (304
+total), including an empty old block, repeated laws, zero new mass,
+disjoint support, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>.
+On every case it also checks the returned forecast directly. The
+distance-matrix witnesses are tested separately. Table <a
+href="#tab:checks" data-reference-type="ref"
+data-reference="tab:checks">1</a> records this session’s results.</p>
+<table id="tab:checks">
+<caption>Independent floating-point checks, seed 20261214.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Maximum absolute discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Compact versus vertex optimum</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.33\times10^{-16}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Compact versus dual optimum</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Returned forecast versus objective</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.33\times10^{-16}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Two-regime closed form (38 cases)</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.11\times10^{-16}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The archived two-regime work reports 600 LP checks and replayed Lean
+proofs. Those receipts concern its earlier theorem, not Theorems <a
+href="#lp" data-reference-type="ref" data-reference="lp">2</a>–<a
+href="#fiber" data-reference-type="ref" data-reference="fiber">7</a>
+here. The present bundle contains three Lean lemmas reusing
+<code>Drift.endpoint</code>: <code>all_endpoints</code>,
+<code>auxiliary_iff</code>, and <code>uniform_test</code>. These
+compiled under Lean 4.36.0; the targeted axiom audit accepted 96
+declarations including generated auxiliaries, with only the standard
+permitted axioms. This is partial formal coverage. The LP duality and
+general geometric statements are text proofs. Numerical agreement is not
+a formal proof, an axiom audit, or an independent priority
+determination.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>Multiple possible expansion regimes admit exact minimax forecasting
+via a compact overlap program. Dual feasible witnesses provide explicit
+lower error bounds and can certify optimality. The full pairwise
+distance matrix may still omit information needed for the radius. For a
+reporting representation, exact refinement of an unchanged target family
+cannot worsen optimal worst-case error. Together these results extend
+the finite reporting framework without replacing the original
+joint-state theorem or conflating prediction, admissibility and
+generative cognition.</p>
+<div class="thebibliography">
+<p><span>9</span> J. M. Carter, <em>Likely and Allowed: The Joint State
+of Prediction and Admissibility</em>, research revision v1.2 (2026).
+Source manuscript and repository: <a
+href="https://github.com/ivybe1337/Possibility-Mechanics"
+class="uri">https://github.com/ivybe1337/Possibility-Mechanics</a>.
+Revision status: author working manuscript. J. M. Carter, <em>The
+Possibility Expansion: The Evolution of Admissible Futures and the
+Necessity of Prediction</em>, research revision v0.2 (13 Dec. 2026).
+Author working manuscript. J. M. Carter, <em>When expansion changes the
+old odds</em>, research supplement, , <code>Drift.md</code>, (14 Dec.
+2026). Author-supplied archive. J. M. Carter, <em>Intelligence Through
+Remembered Possibility</em>, v0.1 research handoff and prototype (14
+Dec. 2026). Author-supplied archive. P. Paruchuri and D. Chatterjee,
+Attaining the Chebyshev bound for optimal learning: A numerical
+algorithm, <em>Systems &amp; Control Letters</em> 181 (2023), 105648. <a
+href="https://www.sciencedirect.com/science/article/pii/S0167691123001950"
+class="uri">https://www.sciencedirect.com/science/article/pii/S0167691123001950</a>.
+S. Boyd and L. Vandenberghe, <em>Convex Optimization</em>, Cambridge
+University Press (2004). Standard LP duality and convex optimization
+background. <a href="https://web.stanford.edu/~boyd/cvxbook/"
+class="uri">https://web.stanford.edu/~boyd/cvxbook/</a>.</p>
+</div>
+</body>
+</html>

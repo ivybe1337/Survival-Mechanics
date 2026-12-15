@@ -1,0 +1,75 @@
+{
+  "method": "independent enumeration, matching certificates, completion dynamic programming",
+  "rows": [
+    {
+      "n": 0,
+      "families": 1,
+      "completion_checks": 1,
+      "full_and_tail_certificates": 2,
+      "naive_layer_failures": 0,
+      "best_layer_failures": 0,
+      "single_admissions": 0,
+      "supermodular_diamonds": 0
+    },
+    {
+      "n": 1,
+      "families": 2,
+      "completion_checks": 2,
+      "full_and_tail_certificates": 4,
+      "naive_layer_failures": 0,
+      "best_layer_failures": 0,
+      "single_admissions": 0,
+      "supermodular_diamonds": 0
+    },
+    {
+      "n": 2,
+      "families": 5,
+      "completion_checks": 5,
+      "full_and_tail_certificates": 10,
+      "naive_layer_failures": 1,
+      "best_layer_failures": 0,
+      "single_admissions": 2,
+      "supermodular_diamonds": 0
+    },
+    {
+      "n": 3,
+      "families": 19,
+      "completion_checks": 19,
+      "full_and_tail_certificates": 38,
+      "naive_layer_failures": 1,
+      "best_layer_failures": 0,
+      "single_admissions": 21,
+      "supermodular_diamonds": 6
+    },
+    {
+      "n": 4,
+      "families": 167,
+      "completion_checks": 167,
+      "full_and_tail_certificates": 334,
+      "naive_layer_failures": 91,
+      "best_layer_failures": 0,
+      "single_admissions": 388,
+      "supermodular_diamonds": 351
+    },
+    {
+      "n": 5,
+      "families": 7580,
+      "completion_checks": 7580,
+      "full_and_tail_certificates": 15160,
+      "naive_layer_failures": 997,
+      "best_layer_failures": 205,
+      "single_admissions": 33405,
+      "supermodular_diamonds": 64030
+    }
+  ],
+  "totals": {
+    "families": 7774,
+    "completion_checks": 7774,
+    "full_and_tail_certificates": 15548,
+    "naive_layer_failures": 1090,
+    "best_layer_failures": 205,
+    "single_admissions": 33816,
+    "supermodular_diamonds": 64387
+  },
+  "status": "PASS"
+}

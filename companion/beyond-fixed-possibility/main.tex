@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\R}{\mathbb R}
+\title{Beyond Fixed Possibility\\\large Minimax Forecasting Under Multi-Regime Admissibility Drift}
+\author{Joshua Matthew Carter\\Independent researcher}
+\date{14 December 2026\\\small Research supplement, revision candidate 0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+The distinction between predictive and admissibility states in \emph{Likely and Allowed} motivates a second question: how accurately can one forecast when a reporting state leaves several possible laws on an expanded domain unresolved? The two-regime drift supplement to \emph{The Possibility Expansion} gives a specialized closed-form minimax total variation radius. Here we extend the problem to arbitrary finite families of old subprobability vectors and new-block masses. We prove a symmetry-reduced linear program with a size linear in the number of regimes and old coordinates, derive a dual optimality certificate, and show that even identical pairwise distances do not determine the multi-regime radius. A reporting-fiber theorem characterizes the best attainable worst-case forecasting error from a representation, and a refinement result distinguishes genuine information recovery from externally imposed changes to the target family. These results are finite-dimensional, assume unrestricted forecast laws, and do not establish an intelligence mechanism or priority over general Chebyshev-center theory. Independent numerical implementations agree on 304 test instances; three new Lean lemmas compiled on Lean 4.36.0, and the targeted dependency audit accepted 96 theorem declarations including generated auxiliaries. The complete manuscript is not kernel-verified.
+\end{abstract}
+\noindent\textbf{Keywords:} admissibility; possibility expansion; total variation; minimax forecasting; information refinement; Chebyshev radius; computational mechanics.
+
+\section{Scope and relationship to earlier work}
+The original joint reporting state $J(h)=(\varepsilon(h),\kappa(h))$ separates the ordinary conditional future law from the residual language of a declared admissibility rule \cite{carter1}. The companion manuscript studies evolving domains, predictive necessity, and the effects of newly admitted mass \cite{carter2}. Its drift supplement allows two possible old subprobability vectors rather than assuming fixed old odds \cite{drift}. This work keeps that distinction intact. It asks what a forecaster can guarantee when its available report is compatible with more than two expansion regimes.
+
+The word possibility is boundary-relative: a finite outcome carrier and the governing rules are specified. A zero probability is not a certificate of impossibility. The ambiguity set below describes uncertainty about laws on the carrier, not the complete metaphysical or logical space of possible outcomes. A report need not be a probability measure over regimes. We use worst-case loss, not Bayesian averaging.
+
+The underlying optimization is a relative Chebyshev-center problem in the $\ell_1$ metric. Such centers and their role in optimal recovery are established objects \cite{pc,bv}. The contribution proposed here is the particular symmetry reduction, dual certificate and reporting interpretation for the expansion family, together with explicit counterexamples. Priority is not asserted. This supplement does not replace the existing exact-state theorems.
+
+\section{Finite expansion model}
+Let $S$ and $B$ be disjoint finite sets, with $n=|S|\ge0$ and $k=|B|\ge1$. Write $X=S\sqcup B$ and $\Delta(X)$ for its probability simplex. Let $H$ be a nonempty finite index set, with $p=|H|$. For each $h\in H$ specify $e_h\in[0,1]$ and an old subprobability vector $a_h\in\R_+^S$ satisfying
+\begin{equation}\label{mass}\sum_{i\in S}a_{hi}=1-e_h.\end{equation}
+Define the regime and total ambiguity family by
+\begin{equation}\label{family} U_h=\{a_h\oplus e_h v:v\in\Delta(B)\},\qquad U=\bigcup_{h\in H}U_h.\end{equation}
+We assume that \emph{every} allocation of new mass is allowed within each modeled regime. A family of only some allocations has a possibly smaller radius. The forecaster may choose any $q\in\Delta(X)$, including a mixture that is not itself in $U$.
+
+For normalized nonnegative laws, use
+\begin{equation}\label{overlap}\TV(p,q)=\tfrac12\sum_{i\in X}|p_i-q_i|=1-\sum_{i\in X}\min(p_i,q_i).\end{equation}
+The second equality follows from $|x-y|=x+y-2\min(x,y)$ and normalization. Define
+\begin{equation}\label{radius}R(U)=\min_{q\in\Delta(X)}\max_{w\in U}\TV(q,w).\end{equation}
+Both extrema are attained: $U$ is a finite union of compact simplexes, the loss is continuous, and the maximum loss is Lipschitz in $q$ by the triangle inequality. The simplex of forecasts is nonempty and compact. In particular $0\le R(U)\le1$.
+
+\begin{lemma}[Exact worst allocation]\label{endpt}
+For $q\in\Delta(X)$, put $m_q=\min_{j\in B}q_j$ and $O_h(q)=\sum_{i\in S}\min(q_i,a_{hi})$. Then
+\begin{equation}\label{worst}\max_{w\in U_h}\TV(q,w)=1-O_h(q)-\min(m_q,e_h).\end{equation}
+\end{lemma}
+\begin{proof}
+For $v\in\Delta(B)$ and each $j\in B$, the inequalities $0\le v_j\le1$ and $q_j\ge m_q$ imply
+\[\min(q_j,e_hv_j)\ge v_j\min(m_q,e_h).\]
+Summing gives new-block overlap at least $\min(m_q,e_h)$. A point law on a coordinate attaining $m_q$ realizes equality, including $e_h=0$. Substitute in \eqref{overlap}.
+\end{proof}
+This also shows that $U$ can be replaced by the finite vertex set $\{a_h\oplus e_h\delta_j:h\in H,j\in B\}$ or its convex hull without changing the radius. The hull statement follows from convexity of TV in its second argument.
+
+\section{An exact compact optimization}
+\begin{theorem}[Multi-regime overlap program]\label{lp}
+The radius \eqref{radius} is $1-V^*$, where $V^*$ is the optimum of the following linear program. All variables are nonnegative.
+\begin{alignat}{3}
+\text{maximize }& V && &\label{lpobj}\\
+\text{subject to }&\sum_i q_i+km=1,&&&\label{lpnorm}\\
+&z_{hi}\le q_i,\quad z_{hi}\le a_{hi} &&(h\in H,i\in S),&\label{lpold}\\
+&t_h\le m,\quad t_h\le e_h&&(h\in H),&\label{lpnew}\\
+&V\le\sum_i z_{hi}+t_h&&(h\in H).&\label{lpbudget}
+\end{alignat}
+An optimal forecast is $q$ on $S$ and $m$ on each new coordinate. Every feasible solution supplies a forecast with worst loss at most $1-V$.
+\end{theorem}
+\begin{proof}
+Given any forecast, replace all new coordinates by their common mean $m=k^{-1}\sum_{j\in B}q_j$. This preserves the old block and normalization, and $m\ge m_q$. Lemma \ref{endpt} shows that no regime loss increases. Hence some optimal forecast has uniform new coordinates. For such a forecast, the attainable overlap in regime $h$ is exactly $\sum_i\min(q_i,a_{hi})+\min(m,e_h)$. Constraints \eqref{lpold}--\eqref{lpbudget} are equivalent to requiring this overlap to be at least $V$: the forward direction follows by summing the bounds and the reverse by choosing each auxiliary variable equal to its corresponding minimum. Maximizing the common overlap is equivalent to minimizing the worst TV loss. Feasibility and attainment follow from the simplex and bounded overlaps. All arguments apply when $S$ is empty, $k=1$, or masses vanish.
+\end{proof}
+The compact formulation uses $n+2+p(n+1)$ scalar variables, one normalization equality and $p(2n+3)$ inequalities (not counting nonnegativity). It avoids the $pk$ separate vertex constraints of a direct absolute-value LP, which uses $n+k+1+pk(n+k)$ variables with one error variable per vertex coordinate. These are formulation-size comparisons, not measured runtime claims. The equal-coordinate forecast is a canonical \emph{choice} of symmetry, not a uniqueness theorem.
+
+\begin{corollary}[All forecast certificates]\label{all}
+For an unrestricted forecast $q$, a tolerance $r\in[0,1]$ is feasible exactly when $O_h(q)+\min(m_q,e_h)\ge1-r$ for every $h\in H$. Setting $r=R(U)$ characterizes all optimal forecasts, including nonsymmetric ones.
+\end{corollary}
+\begin{proof}Take the maximum over regimes in Lemma \ref{endpt}.\end{proof}
+
+\section{Dual certificates and limiting cases}
+\begin{theorem}[Dual overlap certificate]\label{dual}
+For the same input, $V^*$ equals the minimum of
+\begin{equation}\label{dualobj}\eta+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h\end{equation}
+over nonnegative variables $\lambda_h,\beta_{hi},\gamma_{hi},b_h,\delta_h,\eta$ subject to
+\begin{align}
+\sum_h\lambda_h&=1,\label{d1}\\
+\beta_{hi}+\gamma_{hi}&\ge\lambda_h, & b_h+\delta_h&\ge\lambda_h,\label{d2}\\
+\sum_h\beta_{hi}&\le\eta, &\sum_h b_h&\le k\eta.\label{d3}
+\end{align}
+Any primal feasible value $V$ and dual feasible objective $D$ bracket the radius: $1-D\le R(U)\le1-V$. Equality $D=V$ certifies optimality.
+\end{theorem}
+\begin{proof}
+For a primal feasible solution, multiply \eqref{lpbudget} by $\lambda_h$ and sum. Use \eqref{d2}, nonnegativity, then the bounds on $z,t$ to obtain
+\begin{align*}
+ V&\le\sum_{h,i}(\beta_{hi}+\gamma_{hi})z_{hi}+\sum_h(b_h+\delta_h)t_h\\
+ &\le\sum_i q_i\sum_h\beta_{hi}+m\sum_h b_h+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h\\
+ &\le \eta+\sum_{h,i}a_{hi}\gamma_{hi}+\sum_h e_h\delta_h.
+\end{align*}
+For equality of optimal values, apply finite LP strong duality to Theorem \ref{lp}. The multiplier of the normalization is initially free, but the dual constraint for $m$ forces $\eta\ge0$ because $k>0$. The nonnegative variable $V$ yields $\sum_h\lambda_h\ge1$. If the sum is $c>1$, scale every dual variable by $1/c$; constraints remain feasible, the new sum is one, and the nonnegative dual objective cannot increase. Thus the displayed dual has an optimizer at the primal value. The primal is feasible and bounded, so the standard strong-duality hypotheses hold \cite{bv}.
+\end{proof}
+For rational inputs both LPs admit rational optimal solutions (finite rational linear programming). Exact rational feasible primal and dual witnesses with equal objectives can therefore serve as solver-independent certificates, checked by arithmetic. The floating-point experiment below is not such a certificate for every test instance.
+
+\begin{proposition}[Basic consistency checks]\label{checks}
+If there is only one regime, $R(U)=e(1-1/k)$. If $k=1$, the problem is an ordinary finite-law TV center problem. If $S=\varnothing$, the radius is $1-1/k$. If all new masses vanish, the radius equals that of the old laws on $S$.
+\end{proposition}
+\begin{proof}
+In one regime the forecast $a\oplus(e/k)\mathbf{1}$ attains overlap $1-e+e/k$. Conversely for old overlap at most $\min(1-km,1-e)$, adding $\min(m,e)$ is at most $1-e+e/k$: split at $m=e/k$ and use $k\ge1$. For $k=1$ each regime has one law. Empty $S$ forces $e=1$ in all regimes. If all $e=0$, moving forecast mass from $B$ to any old coordinate cannot decrease any old overlap; nonempty $S$ is forced by normalization.
+\end{proof}
+
+For two regimes with $0\le\ell\le u\le1$, old vectors $a,b$, and $k\ge2$, write $d=1-\sum_i\min(a_i,b_i)$. The existing drift theorem \cite{drift} gives
+\begin{equation}\label{closed} R=\max\left\{\frac d2,\frac{d+(k-2)u}{k},\frac{d-\ell+(k-1)u}{k+1}\right\}.
+\end{equation}
+This is not a new derivation of the two-regime theorem. Its archived formal statement is \path{Drift.minimax}; its source and earlier build receipts are in the supplied archive. Theorem \ref{lp} solves the identical optimization with two regimes, so by that theorem its optimum agrees with \eqref{closed}. The old radius depends only on $d,\ell,u,k$ in this special case; a general optimizer requires the vectors themselves. No analogous scalar formula is claimed for arbitrary families.
+
+\section{Why pairwise information is insufficient}
+For any nonempty family $U$, the triangle inequality gives
+\[R(U)\ge \tfrac12\sup_{p,q\in U}\TV(p,q).\]
+For two point laws their midpoint attains this bound. Three disjoint point laws instead have radius $2/3$, even though every two-law subfamily has radius $1/2$. The following strengthens that obstruction: even the full matrix of pairwise distances does not determine the radius.
+\begin{theorem}[Equal distance matrices, unequal radii]\label{matrix}
+There exist two triples of laws on a common finite carrier with all three pairwise TV distances equal to $1/2$, whose radii are $1/3$ and $1/4$, respectively. Thus the pairwise distance matrix, even without compression to a maximum, cannot in general determine the radius.
+\end{theorem}
+\begin{proof}
+Use seven coordinates, padding with zeros when necessary. For family A let $p_i=(\delta_0+\delta_i)/2$, $i=1,2,3$. Each pair differs on the two private coordinates and has distance $1/2$. For any forecast with mass $x$ on coordinate zero, the average overlap across the three laws is at most $\min(x,1/2)+(1-x)/3\le2/3$. Hence at least one overlap is at most $2/3$, giving radius at least $1/3$. The forecast $\tfrac12\delta_0+\tfrac16(\delta_1+\delta_2+\delta_3)$ attains that radius.
+
+For family B, take coordinates labeled $u_1,u_2,u_3,v_1,v_2,v_3,w$. Let $q=(\delta_{u_1}+\delta_{u_2}+\delta_{u_3}+\delta_w)/4$ and $p_i=q+(\delta_{v_i}-\delta_{u_i})/4$. Each $p_i$ is a law, every pair has distance $1/2$, and $q$ is at distance $1/4$ from every law. The diameter lower bound proves optimality. Both examples are instances of the expansion model with zero new mass (add a common new coordinate if needed).\end{proof}
+The obstruction concerns ambient probability-simplex geometry and higher-order overlaps, not the number of measured pairwise distances. In particular, replacing the family by pairwise two-regime solutions is not an exact general algorithm. This is a concrete limitation on any proposed compressed reporting statistic.
+
+\section{Reporting fibers and remembered distinctions}
+The preceding theorem treats an externally specified family of laws. To connect this family to a reporting state, fix a finite outcome carrier $X$, a nonempty history set $\mathcal H$, target laws $P_h\in\Delta(X)$ and a deterministic representation $\phi:\mathcal H\to Z$. Only nonempty report fibers are considered. Write
+\[ U_\phi(z)=\{P_h:\phi(h)=z\},\qquad r_\phi(z)=\inf_{q\in\Delta(X)}\sup_{w\in U_\phi(z)}\TV(q,w).\]
+This definition permits infinite fibers; a closure has the same supremum and the center exists by compactness and continuity. For the original predictive state $\varepsilon$ at a fixed horizon, the target ordinary future law is constant on its fibers. For a different target (e.g., post-expansion law), that implication requires a separate assumption. Neither the old predictive state nor admissibility alone automatically determines the new target.
+\begin{theorem}[Optimal report error and refinement]\label{fiber}
+At a fixed report $z$, the best worst-case error among forecasters depending only on $z$ is $r_\phi(z)$. It is zero if and only if $P_h$ is constant on the fiber. If $\phi'$ is a refinement in the sense $\phi=g\circ\phi'$ for a map $g$, then for every realized report $z'$,
+\[r_{\phi'}(z')\le r_\phi(g(z')).\]
+If the realized fiber family is exactly \eqref{family}, Theorem \ref{lp} computes the exact error. If the realized family is merely contained in \eqref{family}, its radius is only bounded above by that result.
+\end{theorem}
+\begin{proof}
+A forecast depending only on a fixed report selects a single $q$ for its entire fiber, giving the definition of radius. Zero error implies all fiber laws equal the attaining center; conversely a singleton family is forecast exactly. Refinement implies $U_{\phi'}(z')\subseteq U_\phi(g(z'))$; a supremum over a subset cannot increase for any fixed forecast, and taking the infimum preserves this inequality. The same argument applies to a modeled superset, with equality guaranteed only for the exact family (or another independently proved equality of radii).
+\end{proof}
+The theorem applies to arbitrary static partitions, not only learned memory. It does not say that every added memory item is useful, or that a learned rule is true. It says what happens when a stored distinction genuinely refines the same target family. A strict gain is possible, for example when one report confounds two disjoint point laws and a new report distinguishes them: radius decreases from $1/2$ to zero in both new fibers. It can be zero even with a strict set refinement: removing a redundant interior law from a convex segment does not change the radius.
+
+\begin{proposition}[Robustness to approximate ambiguity models]\label{haus}
+For nonempty law families $U,W\subseteq\Delta(X)$, let $d_H(U,W)$ be their Hausdorff distance in TV, computed with infima (equivalently using closures). Then
+\[|R(U)-R(W)|\le d_H(U,W).\]
+\end{proposition}
+\begin{proof}
+For any $u\in U$ and $\epsilon>0$ choose $w\in W$ within $d_H+\epsilon$. The triangle inequality bounds $\TV(q,u)$ by $\sup_{w\in W}\TV(q,w)+d_H+\epsilon$. Take supremum, let $\epsilon\downarrow0$, then infimum over $q$. Exchange the families for the other inequality.
+\end{proof}
+This supplies a conditional error allowance for approximate memory representations, if an external Hausdorff guarantee is actually available. A missed regime can invalidate an alleged exact radius. A false memory can also coarsen or distort the target family. The refinement theorem alone offers no guarantee in either situation.
+
+\section{What the intelligence hypothesis would require}
+The related working handoff \emph{Intelligence Through Remembered Possibility} proposes that reusable relationships enable new discoveries, rather than merely recalling outcomes \cite{rp}. The preceding results supply a possible measurement interface, not a proof of that hypothesis. The prototype's observed search savings against enumeration do not establish superiority to direct rule learning. In particular, even perfect predictive reporting need not imply inexpensive construction of a valid solution under a separate computational budget.
+
+A distinct construction task would fix a verifier $A$, initial state, operational semantics, and a total resource budget $C$. With generators $G$ and retained relations $M$, one can define $\mathcal R_C(G,M)\cap A$, the admissible outcomes constructible under that budget. Adding a usable operation at no additional resource cost cannot shrink this set if old operations remain usable; that observation alone is not a learning theorem. Acquisition, storage, retrieval, execution and verification costs must all be charged. An exact separation between two systems with equal $J$ but different constructibility requires an explicit model, cost convention, and a matched baseline. Those are separate obligations for the third paper.
+
+Suggested falsification tests are a direct learner, a library-learning baseline, randomized retrieval, a no-memory control, and a causal removal test of a learned relation on held-out tasks. The intended chain is a relation helping discover a distinct relation which then improves later unseen tasks. Do not infer this from the mathematical radius or from a single transfer result.
+
+\section{Verification and scope ledger}
+The accompanying \texttt{verify.py} solves three independently encoded LPs with SciPy/HiGHS: the compact primal, its dual, and an unrestricted absolute-deviation program over every regime vertex. A seeded suite contains 300 randomized inputs and four edge cases (304 total), including an empty old block, repeated laws, zero new mass, disjoint support, and $k=1$. On every case it also checks the returned forecast directly. The distance-matrix witnesses are tested separately. Table \ref{tab:checks} records this session's results.
+\begin{table}[ht]\centering
+\begin{tabular}{lr}\toprule
+Comparison & Maximum absolute discrepancy\\\midrule
+Compact versus vertex optimum & $3.33\times10^{-16}$\\
+Compact versus dual optimum & $2.22\times10^{-16}$\\
+Returned forecast versus objective & $3.33\times10^{-16}$\\
+Two-regime closed form (38 cases) & $1.11\times10^{-16}$\\\bottomrule
+\end{tabular}\caption{Independent floating-point checks, seed 20261214.}\label{tab:checks}
+\end{table}
+The archived two-regime work reports 600 LP checks and replayed Lean proofs. Those receipts concern its earlier theorem, not Theorems \ref{lp}--\ref{fiber} here. The present bundle contains three Lean lemmas reusing \texttt{Drift.endpoint}: \texttt{all\_endpoints}, \texttt{auxiliary\_iff}, and \texttt{uniform\_test}. These compiled under Lean 4.36.0; the targeted axiom audit accepted 96 declarations including generated auxiliaries, with only the standard permitted axioms. This is partial formal coverage. The LP duality and general geometric statements are text proofs. Numerical agreement is not a formal proof, an axiom audit, or an independent priority determination.
+
+\section{Conclusion}
+Multiple possible expansion regimes admit exact minimax forecasting via a compact overlap program. Dual feasible witnesses provide explicit lower error bounds and can certify optimality. The full pairwise distance matrix may still omit information needed for the radius. For a reporting representation, exact refinement of an unchanged target family cannot worsen optimal worst-case error. Together these results extend the finite reporting framework without replacing the original joint-state theorem or conflating prediction, admissibility and generative cognition.
+
+\begin{thebibliography}{9}
+\bibitem{carter1} J. M. Carter, \emph{Likely and Allowed: The Joint State of Prediction and Admissibility}, research revision v1.2 (2026). Source manuscript and repository: \url{https://github.com/ivybe1337/Possibility-Mechanics}. Revision status: author working manuscript.
+\bibitem{carter2} J. M. Carter, \emph{The Possibility Expansion: The Evolution of Admissible Futures and the Necessity of Prediction}, research revision v0.2 (13 Dec. 2026). Author working manuscript.
+\bibitem{drift} J. M. Carter, \emph{When expansion changes the old odds}, research supplement, \path{Expansion-Drift.zip}, \texttt{Drift.md}, \path{LikelyAllowed/Drift.lean} (14 Dec. 2026). Author-supplied archive.
+\bibitem{rp} J. M. Carter, \emph{Intelligence Through Remembered Possibility}, v0.1 research handoff and prototype (14 Dec. 2026). Author-supplied archive.
+\bibitem{pc} P. Paruchuri and D. Chatterjee, Attaining the Chebyshev bound for optimal learning: A numerical algorithm, \emph{Systems \& Control Letters} 181 (2023), 105648. \url{https://www.sciencedirect.com/science/article/pii/S0167691123001950}.
+\bibitem{bv} S. Boyd and L. Vandenberghe, \emph{Convex Optimization}, Cambridge University Press (2004). Standard LP duality and convex optimization background. \url{https://web.stanford.edu/~boyd/cvxbook/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+
+--- spring ---
+IMAGINED: { hypothesis: 'spring', origin: 'imagined', modeled: true } { hypothesis: 'a hidden motor', origin: 'imagined', modeled: false }
+BEFORE: confirmed = null
+{"probe":"press","forecast":{"resistance":0.6666666666666666,"no resistance":0.3333333333333333},"observed":{"receipt":1,"source":"simulated instrument","action":"press","outcome":"resistance"},"confirmed":null,"live":["spring","magnet","empty"]}
+{"probe":"scan","forecast":{"magnetic":0.4975621890547264,"nonmagnetic":0.5024378109452736},"observed":{"receipt":2,"source":"simulated instrument","action":"scan","outcome":"nonmagnetic"},"confirmed":null,"live":["spring","magnet","empty"]}
+{"probe":"inspect","forecast":{"spring":0.9802950787206655,"magnet":0.009901970492127933,"empty":0.009802950787206654},"observed":{"receipt":3,"source":"simulated instrument","action":"inspect","outcome":"spring"},"confirmed":"spring","live":["spring"]}
+FINAL: {"observations":[{"receipt":1,"source":"simulated instrument","action":"press","outcome":"resistance"},{"receipt":2,"source":"simulated instrument","action":"scan","outcome":"nonmagnetic"},{"receipt":3,"source":"simulated instrument","action":"inspect","outcome":"spring"}],"belief":{"spring":1,"magnet":0,"empty":0},"confirmed":"spring","live":["spring"],"excluded":[{"id":"magnet","receipt":3,"scope":"this mechanism; simulator fixture"},{"id":"empty","receipt":3,"scope":"this mechanism; simulator fixture"}],"scope":"closed-world simulator"}
+
+--- magnet ---
+IMAGINED: { hypothesis: 'spring', origin: 'imagined', modeled: true } { hypothesis: 'a hidden motor', origin: 'imagined', modeled: false }
+BEFORE: confirmed = null
+{"probe":"press","forecast":{"resistance":0.6666666666666666,"no resistance":0.3333333333333333},"observed":{"receipt":1,"source":"simulated instrument","action":"press","outcome":"resistance"},"confirmed":null,"live":["spring","magnet","empty"]}
+{"probe":"scan","forecast":{"magnetic":0.4975621890547264,"nonmagnetic":0.5024378109452736},"observed":{"receipt":2,"source":"simulated instrument","action":"scan","outcome":"magnetic"},"confirmed":null,"live":["spring","magnet","empty"]}
+{"probe":"inspect","forecast":{"spring":0.00999900009999,"magnet":0.9899010098990102,"empty":0.0000999900009999},"observed":{"receipt":3,"source":"simulated instrument","action":"inspect","outcome":"magnet"},"confirmed":"magnet","live":["magnet"]}
+FINAL: {"observations":[{"receipt":1,"source":"simulated instrument","action":"press","outcome":"resistance"},{"receipt":2,"source":"simulated instrument","action":"scan","outcome":"magnetic"},{"receipt":3,"source":"simulated instrument","action":"inspect","outcome":"magnet"}],"belief":{"spring":0,"magnet":1,"empty":0},"confirmed":"magnet","live":["magnet"],"excluded":[{"id":"spring","receipt":3,"scope":"this mechanism; simulator fixture"},{"id":"empty","receipt":3,"scope":"this mechanism; simulator fixture"}],"scope":"closed-world simulator"}
+
+--- empty ---
+IMAGINED: { hypothesis: 'spring', origin: 'imagined', modeled: true } { hypothesis: 'a hidden motor', origin: 'imagined', modeled: false }
+BEFORE: confirmed = null
+{"probe":"press","forecast":{"resistance":0.6666666666666666,"no resistance":0.3333333333333333},"observed":{"receipt":1,"source":"simulated instrument","action":"press","outcome":"no resistance"},"confirmed":null,"live":["spring","magnet","empty"]}
+{"probe":"inspect","forecast":{"spring":0.00980392156862745,"magnet":0.00980392156862745,"empty":0.9803921568627452},"observed":{"receipt":2,"source":"simulated instrument","action":"inspect","outcome":"empty"},"confirmed":"empty","live":["empty"]}
+FINAL: {"observations":[{"receipt":1,"source":"simulated instrument","action":"press","outcome":"no resistance"},{"receipt":2,"source":"simulated instrument","action":"inspect","outcome":"empty"}],"belief":{"spring":0,"magnet":0,"empty":1},"confirmed":"empty","live":["empty"],"excluded":[{"id":"spring","receipt":2,"scope":"this mechanism; simulator fixture"},{"id":"magnet","receipt":2,"scope":"this mechanism; simulator fixture"}],"scope":"closed-world simulator"}

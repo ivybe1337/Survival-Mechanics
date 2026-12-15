@@ -1,0 +1,1 @@
+{"body":{"evidence":["cover-v1/source/even","cover-v1/source/odd"],"goal":"blocked_CP","op":"AND","parents":[],"roles":["x1","x2"],"rule":[1,2],"status":"validated","validation_accuracy":1.0,"version":"cover-v1"},"id":"952585cd8bc9d5667faf9892a2407d8327f5d1ace2a81fe7eb2bc7acc5b2e84d"}

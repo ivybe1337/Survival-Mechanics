@@ -1,0 +1,14 @@
+{
+  "seed": 20261214,
+  "cases": 304,
+  "max_primal_reference_error": 3.3306690738754696e-16,
+  "max_primal_dual_error": 2.220446049250313e-16,
+  "max_forecast_loss_error": 3.3306690738754696e-16,
+  "two_regime_cases": 38,
+  "max_two_regime_error": 1.1102230246251565e-16,
+  "equal_pairwise_distance_witness": {
+    "radius_A": 0.33333333333333337,
+    "radius_B": 0.25,
+    "all_pairwise_distances": 0.5
+  }
+}
