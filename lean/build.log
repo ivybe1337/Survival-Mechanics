@@ -1,4 +1,47 @@
-⚠ [3106/3148] Replayed LikelyAllowed.PossibilityExpansion
+⚠ [6394/6462] Built LikelyAllowed.Residual (2.5s)
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Logic.Function.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Data.Setoid.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Residual.lean:7:0: 'Mathlib.Data.Setoid.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Order.Setoid.Basic
+⚠ [6395/6462] Ran LikelyAllowed.Residual:irArts
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Logic.Function.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Residual.lean: imports `Mathlib.Data.Setoid.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6396/6462] Built LikelyAllowed.Certificates (4.2s)
+warning: LikelyAllowed/Certificates.lean: imports `Mathlib.Combinatorics.SetFamily.LYM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Certificates.lean: imports `Mathlib.Combinatorics.SetFamily.Shatter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6397/6462] Built LikelyAllowed.Moore (5.2s)
+warning: LikelyAllowed/Moore.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Moore.lean: imports `Mathlib.SetTheory.Cardinal.NatCard` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Moore.lean:38:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [6398/6462] Ran LikelyAllowed.Certificates:irArts
+warning: LikelyAllowed/Certificates.lean: imports `Mathlib.Combinatorics.SetFamily.LYM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Certificates.lean: imports `Mathlib.Combinatorics.SetFamily.Shatter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6399/6462] Ran LikelyAllowed.Moore:irArts
+warning: LikelyAllowed/Moore.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Moore.lean: imports `Mathlib.SetTheory.Cardinal.NatCard` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6400/6462] Built LikelyAllowed.HMMWitness (8.5s)
+warning: LikelyAllowed/HMMWitness.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/HMMWitness.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/HMMWitness.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [6401/6462] Ran LikelyAllowed.HMMWitness:irArts
+warning: LikelyAllowed/HMMWitness.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/HMMWitness.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6402/6462] Built LikelyAllowed.Canonical (6.0s)
+warning: LikelyAllowed/Canonical.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6403/6462] Ran LikelyAllowed.Canonical:irArts
+warning: LikelyAllowed/Canonical.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6404/6462] Built LikelyAllowed.PossibilityExpansion (11s)
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: LikelyAllowed/PossibilityExpansion.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Real.Basic
@@ -24,6 +67,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hc
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:130:34: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:133:34: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: LikelyAllowed/PossibilityExpansion.lean:125:28: missing space in the source
 
 This part of the code
@@ -60,6 +109,24 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hc
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/PossibilityExpansion.lean:151:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:153:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:157:39: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:163:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:165:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/PossibilityExpansion.lean:169:39: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: LikelyAllowed/PossibilityExpansion.lean:140:28: missing space in the source
 
 This part of the code
@@ -96,6 +163,9 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: LikelyAllowed/PossibilityExpansion.lean:169:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/PossibilityExpansion.lean:184:17: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: LikelyAllowed/PossibilityExpansion.lean:184:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -118,13 +188,13 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-warning: LikelyAllowed/PossibilityExpansion.lean:347:0: `expansion_minimax` does not use the following hypothesis in its type:
+warning: LikelyAllowed/PossibilityExpansion.lean:347:8: `expansion_minimax` does not use the following hypothesis in its type:
   • [DecidableEq B] (#6)
 
 Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
 
 Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-warning: LikelyAllowed/PossibilityExpansion.lean:386:0: `objective_interpolation` does not use the following hypothesis in its type:
+warning: LikelyAllowed/PossibilityExpansion.lean:386:8: `objective_interpolation` does not use the following hypothesis in its type:
   • [DecidableEq B] (#3)
 
 Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
@@ -151,27 +221,24 @@ info: LikelyAllowed/PossibilityExpansion.lean:475:0: 'PossibilityExpansion.expec
 info: LikelyAllowed/PossibilityExpansion.lean:476:0: 'PossibilityExpansion.objective_width' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: LikelyAllowed/PossibilityExpansion.lean:477:0: 'PossibilityExpansion.fixed_coordinate_refinement' does not depend on any axioms
 info: LikelyAllowed/PossibilityExpansion.lean:478:0: 'PossibilityExpansion.report_right' depends on axioms: [propext]
-⚠ [3107/3148] Replayed LikelyAllowed.FiniteExtensions
-warning: LikelyAllowed/FiniteExtensions.lean:183:0: `uniform_optimal_iff` does not use the following hypothesis in its type:
-  • [DecidableEq X] (#4)
-
-Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
-
-Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-⚠ [3108/3148] Replayed LikelyAllowed.IntervalExpansion
-warning: LikelyAllowed/IntervalExpansion.lean:28:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: LikelyAllowed/IntervalExpansion.lean:80:100: This line exceeds the 100 character limit, please shorten it!
-
-Note: This linter can be disabled with `set_option linter.style.longLine false`
-warning: LikelyAllowed/IntervalExpansion.lean:115:0: `interval_minimax` does not use the following hypothesis in its type:
-  • [DecidableEq B] (#6)
-
-Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
-
-Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-⚠ [3120/3148] Replayed LikelyAllowed.ExactRank
+⚠ [6405/6462] Ran LikelyAllowed.PossibilityExpansion:irArts
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/PossibilityExpansion.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6406/6462] Built LikelyAllowed.Joint (3.0s)
+warning: LikelyAllowed/Joint.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6407/6462] Ran LikelyAllowed.Joint:irArts
+warning: LikelyAllowed/Joint.lean: imports `Mathlib.SetTheory.Cardinal.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6408/6462] Built LikelyAllowed.Nondet (5.5s)
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fintype.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6409/6462] Ran LikelyAllowed.Nondet:irArts
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fintype.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Nondet.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6410/6462] Built LikelyAllowed.ExactRank (8.7s)
+warning: LikelyAllowed/ExactRank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: LikelyAllowed/ExactRank.lean:169:58: missing space in the source
 
 This part of the code
@@ -190,30 +257,238 @@ should be written as
 
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [3121/3148] Replayed LikelyAllowed.Defect
-warning: LikelyAllowed/Defect.lean:39:100: This line exceeds the 100 character limit, please shorten it!
-
-Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [3122/3148] Replayed LikelyAllowed.Regret
-warning: LikelyAllowed/Regret.lean:6:0: `vertex_test` does not use the following hypothesis in its type:
+⚠ [6411/6462] Ran LikelyAllowed.ExactRank:irArts
+warning: LikelyAllowed/ExactRank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6412/6462] Built LikelyAllowed.Regret (7.0s)
+warning: LikelyAllowed/Regret.lean:8:8: `vertex_test` does not use the following hypothesis in its type:
   • [DecidableEq B] (#4)
 
 Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
 
 Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-⚠ [3133/3148] Replayed LikelyAllowed.LinearReport
+⚠ [6414/6462] Built LikelyAllowed.FiniteExtensions (8.0s)
+warning: LikelyAllowed/FiniteExtensions.lean:164:11: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+warning: LikelyAllowed/FiniteExtensions.lean:183:8: `uniform_optimal_iff` does not use the following hypothesis in its type:
+  • [DecidableEq X] (#4)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [6416/6462] Built LikelyAllowed.Predictive (4.1s)
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6417/6462] Built LikelyAllowed.Defect (7.9s)
+warning: LikelyAllowed/Defect.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6418/6462] Ran LikelyAllowed.Predictive:irArts
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Predictive.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6419/6462] Built LikelyAllowed.TwoBoundary (7.9s)
+warning: LikelyAllowed/TwoBoundary.lean:72:0: automatically included section variable(s) unused in theorem `LikelyAllowed.TwoBoundary.joint_support`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/TwoBoundary.lean:72:8: `joint_support` does not use the following hypothesis in its type:
+  • [Fintype X] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [6422/6462] Built LikelyAllowed.Succinct (11s)
+warning: LikelyAllowed/Succinct.lean: imports `Mathlib.Data.Fintype.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Succinct.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6423/6462] Built LikelyAllowed.LinearReport (8.9s)
+warning: LikelyAllowed/LinearReport.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: LikelyAllowed/LinearReport.lean:78:0: automatically included section variable(s) unused in theorem `LinearReport.attain`:
   [Nonempty X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nonempty X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3136/3148] Replayed LikelyAllowed.DecemberExtensions
+✔ [6424/6462] Built LikelyAllowed.Decisions (3.3s)
+⚠ [6425/6462] Ran LikelyAllowed.LinearReport:irArts
+warning: LikelyAllowed/LinearReport.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6427/6462] Built LikelyAllowed.Independence (4.4s)
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6428/6462] Ran LikelyAllowed.Independence:irArts
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Independence.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6429/6462] Ran LikelyAllowed.Succinct:irArts
+warning: LikelyAllowed/Succinct.lean: imports `Mathlib.Data.Fintype.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Succinct.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6430/6462] Built LikelyAllowed.ShortFutures (5.8s)
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6431/6462] Ran LikelyAllowed.ShortFutures:irArts
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/ShortFutures.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6432/6462] Built LikelyAllowed.IntervalExpansion (8.6s)
+warning: LikelyAllowed/IntervalExpansion.lean:28:6: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/IntervalExpansion.lean:28:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/IntervalExpansion.lean:80:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LikelyAllowed/IntervalExpansion.lean:115:8: `interval_minimax` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [6434/6462] Built LikelyAllowed.Conditioned (3.3s)
+warning: LikelyAllowed/Conditioned.lean: imports `Mathlib.Data.Fintype.Vector` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6435/6462] Ran LikelyAllowed.Conditioned:irArts
+warning: LikelyAllowed/Conditioned.lean: imports `Mathlib.Data.Fintype.Vector` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6436/6462] Built LikelyAllowed.Lookahead (4.1s)
+✔ [6438/6462] Built LikelyAllowed.Exactness (4.6s)
+⚠ [6440/6462] Built LikelyAllowed.Planning (6.9s)
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6441/6462] Ran LikelyAllowed.Planning:irArts
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/Planning.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6442/6462] Built LikelyAllowed.KilledSeries (4.3s)
+⚠ [6444/6462] Built LikelyAllowed.Support (6.2s)
+warning: LikelyAllowed/Support.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6445/6462] Ran LikelyAllowed.Support:irArts
+warning: LikelyAllowed/Support.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6446/6462] Built LikelyAllowed.Drift (11s)
+warning: LikelyAllowed/Drift.lean:12:0: automatically included section variable(s) unused in theorem `Drift.endpoint`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/Drift.lean:13:37: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LikelyAllowed/Drift.lean:12:8: `endpoint` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:13:32: missing space in the source
+
+This part of the code
+  '1-e) (he'
+should be written as
+  '1 - e)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:45:0: automatically included section variable(s) unused in theorem `Drift.lower`:
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/Drift.lean:45:8: `lower` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:46:22: missing space in the source
+
+This part of the code
+  '1-u) (hd'
+should be written as
+  '1 - u)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:46:56: missing space in the source
+
+This part of the code
+  '1-d)
+ '
+should be written as
+  '1 - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:128:8: `minimax` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/Drift.lean:178:6: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/Drift.lean:129:22: missing space in the source
+
+This part of the code
+  '1-l) (hb'
+should be written as
+  '1 - l)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:129:44: missing space in the source
+
+This part of the code
+  '1-u)
+ '
+should be written as
+  '1 - u)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:132:34: missing space in the source
+
+This part of the code
+  '1-d)
+ '
+should be written as
+  '1 - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LikelyAllowed/Drift.lean:178:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LikelyAllowed/Drift.lean:196:0: unclosed sections or namespaces; expected: '
+
+end
+
+end Drift'
+
+Note: This linter can be disabled with `set_option linter.style.missingEnd false`
+⚠ [6448/6462] Built LikelyAllowed.DecemberExtensions (5.4s)
+warning: LikelyAllowed/DecemberExtensions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: LikelyAllowed/DecemberExtensions.lean:78:36: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-warning: LikelyAllowed/DecemberExtensions.lean:81:6: Unused tactic linter: `ring` does nothing
+warning: LikelyAllowed/DecemberExtensions.lean:81:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LikelyAllowed/DecemberExtensions.lean:81:6: Unused tactic linter: `ring` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: LikelyAllowed/DecemberExtensions.lean:81:6: this tactic is never executed
@@ -282,11 +557,45 @@ should be written as
 
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [3137/3148] Replayed LikelyAllowed.Converse
-warning: LikelyAllowed/Converse.lean:35:4: Unused tactic linter: `all_goals
+⚠ [6449/6462] Ran LikelyAllowed.DecemberExtensions:irArts
+warning: LikelyAllowed/DecemberExtensions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6450/6462] Built LikelyAllowed.SurvivalLimit (4.3s)
+warning: LikelyAllowed/SurvivalLimit.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/SurvivalLimit.lean: imports `Mathlib.Topology.Order.MonotoneConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6451/6462] Ran LikelyAllowed.SurvivalLimit:irArts
+warning: LikelyAllowed/SurvivalLimit.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LikelyAllowed/SurvivalLimit.lean: imports `Mathlib.Topology.Order.MonotoneConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6452/6462] Built LikelyAllowed.MultiRegime (4.5s)
+warning: LikelyAllowed/MultiRegime.lean:11:8: `all_endpoints` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#7)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/MultiRegime.lean:45:0: automatically included section variable(s) unused in theorem `MultiRegime.uniform_test`:
+  [Fintype B]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LikelyAllowed/MultiRegime.lean:45:8: `uniform_test` does not use the following hypothesis in its type:
+  • [DecidableEq B] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: LikelyAllowed/MultiRegime.lean:45:8: `uniform_test` does not use the following hypothesis in its type:
+  • [Fintype B] (#4)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [6454/6462] Built LikelyAllowed.Converse (3.5s)
+warning: LikelyAllowed/Converse.lean:35:4: Unused tactic linter: there are no goals left for `all_goals
   first
   | exact min_le_left _ _
-  | exact min_le_right _ _` does nothing
+  | exact min_le_right _ _`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: LikelyAllowed/Converse.lean:35:14: this tactic is never executed
@@ -308,7 +617,9 @@ should be written as
 
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [3138/3148] Replayed LikelyAllowed.Interfaces
+✔ [6456/6462] Built LikelyAllowed.MultiRegimeCore (3.6s)
+⚠ [6458/6462] Built LikelyAllowed.Interfaces (3.6s)
+warning: LikelyAllowed/Interfaces.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: LikelyAllowed/Interfaces.lean:13:61: This simp argument is unused:
   Matrix.one_mul
 
@@ -316,126 +627,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.mul_assoc]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [3139/3148] Replayed LikelyAllowed.TwoBoundary
-warning: LikelyAllowed/TwoBoundary.lean:72:0: automatically included section variable(s) unused in theorem `LikelyAllowed.TwoBoundary.joint_support`:
-  [Fintype X]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype X] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LikelyAllowed/TwoBoundary.lean:72:0: `joint_support` does not use the following hypothesis in its type:
-  • [Fintype X] (#2)
-
-Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
-
-Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [3140/3148] Replayed LikelyAllowed.HMMWitness
-warning: LikelyAllowed/HMMWitness.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
-
-import Mathlib.Basic.Real.Basic
-⚠ [3146/3148] Built LikelyAllowed.Drift (4.5s)
-warning: LikelyAllowed/Drift.lean:12:0: automatically included section variable(s) unused in theorem `Drift.endpoint`:
-  [Nonempty B]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Nonempty B] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LikelyAllowed/Drift.lean:13:37: Variable name `he` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _he
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LikelyAllowed/Drift.lean:12:0: `endpoint` does not use the following hypothesis in its type:
-  • [DecidableEq B] (#6)
-
-Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
-
-Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-warning: LikelyAllowed/Drift.lean:13:32: missing space in the source
-
-This part of the code
-  '1-e) (he'
-should be written as
-  '1 - e)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:45:0: automatically included section variable(s) unused in theorem `Drift.lower`:
-  [DecidableEq B]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq B] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LikelyAllowed/Drift.lean:45:0: `lower` does not use the following hypothesis in its type:
-  • [DecidableEq B] (#6)
-
-Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
-
-Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-warning: LikelyAllowed/Drift.lean:46:22: missing space in the source
-
-This part of the code
-  '1-u) (hd'
-should be written as
-  '1 - u)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:46:56: missing space in the source
-
-This part of the code
-  '1-d)
- '
-should be written as
-  '1 - d)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:128:0: `minimax` does not use the following hypothesis in its type:
-  • [DecidableEq B] (#6)
-
-Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
-
-Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
-warning: LikelyAllowed/Drift.lean:129:22: missing space in the source
-
-This part of the code
-  '1-l) (hb'
-should be written as
-  '1 - l)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:129:44: missing space in the source
-
-This part of the code
-  '1-u)
- '
-should be written as
-  '1 - u)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:132:34: missing space in the source
-
-This part of the code
-  '1-d)
- '
-should be written as
-  '1 - d)'
-
-
-Note: This linter can be disabled with `set_option linter.style.whitespace false`
-warning: LikelyAllowed/Drift.lean:178:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: LikelyAllowed/Drift.lean:196:0: unclosed sections or namespaces; expected: '
-
-end
-
-end Drift'
-
-Note: This linter can be disabled with `set_option linter.style.missingEnd false`
-✔ [3147/3148] Built LikelyAllowed (2.5s)
-Build completed successfully (3148 jobs).
+⚠ [6459/6462] Ran LikelyAllowed.Interfaces:irArts
+warning: LikelyAllowed/Interfaces.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6460/6462] Built LikelyAllowed (2.7s)
+Build completed successfully (6462 jobs).

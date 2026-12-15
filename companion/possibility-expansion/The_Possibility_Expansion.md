@@ -8,7 +8,7 @@ date: "Version 0.2 — research revision candidate, 13 December 2026"
 
 ## Release verification status — 14 December 2026
 
-The December 14 migration targets Lean 4.36.0 and matching Mathlib. The expansion–drift–multi-regime dependency chain compiled in 6,381 Lake jobs and 96 theorem declarations (including generated auxiliaries) passed the standard-axiom audit. These are not full-repository counts. The new mandatory-feasibility and supermodularity results have displayed mathematical proofs; independently regenerated R9 and R10 receipts are included. The complete kernel-coverage boundary is recorded in the release verification ledger. A finite check is not a general theorem proof.
+The December 14 migration targets Lean 4.36.0 and matching Mathlib. The expansion–drift–multi-regime dependency chain compiled in 6,381 Lake jobs and 96 theorem declarations (including generated auxiliaries) passed the standard-axiom audit. These are not full-repository counts; the whole-library audit of 15 December 2026 (859 declarations, 455 stated theorems and lemmas, standard axioms only) is recorded in lean/README.md. The new mandatory-feasibility and supermodularity results have displayed mathematical proofs; independently regenerated R9 and R10 receipts are included. The complete kernel-coverage boundary is recorded in the release verification ledger. A finite check is not a general theorem proof.
 
 # Abstract
 

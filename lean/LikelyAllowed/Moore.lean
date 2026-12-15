@@ -34,7 +34,8 @@ variable {F}
 
 theorem LenTest.anti {i j : ℕ} (hij : i ≤ j) {h h' : List α} (H : LenTest F j h h') :
     LenTest F i h h' :=
-  testEquiv_anti F (fun z (hz : z.length ≤ i) => (show z.length ≤ j by omega)) H
+  testEquiv_anti F (Z := {z | z.length ≤ i}) (Z' := {z | z.length ≤ j})
+    (by intro z hz; simp only [Set.mem_setOf_eq] at hz ⊢; omega) H
 
 theorem ResEquiv.lenTest {h h' : List α} (H : ResEquiv F h h') (j : ℕ) : LenTest F j h h' :=
   H.testEquiv _

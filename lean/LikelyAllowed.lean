@@ -29,6 +29,8 @@ import LikelyAllowed.Nondet
 import LikelyAllowed.Succinct
 import LikelyAllowed.Support
 import LikelyAllowed.KilledSeries
+import LikelyAllowed.FiniteExtensions
+import LikelyAllowed.PossibilityExpansion
 
 /-!
 # Likely and Allowed

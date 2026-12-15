@@ -15,7 +15,7 @@ Canonical name selected by Joshua Matthew Carter: Possibility Mechanics. This is
 - RAD-P: potential-first substrate, six forward/adjoint views, coupled P/N, derived Q. Original archive checksums passed and 20 tests reran successfully. Its mathematical construction is a proposed formalization; Q in this reference model depends on a sum, with commuting weights, not the general noncommutative mechanism. The separate review records this limitation.
 - Witnessed Imagination: finite evidence gate, eight tests passed again; not a learned model.
 - Prime Mind v0.2: corrected dual-generator research seed.
-- Relational Active Inference v1.0: exact conversation report recovered; underlying archive not yet located. See recovery record.
+- Relational Active Inference v1.0: a results report exists, but the implementation archive has not been located, so none of its results are claimed here.
 
 ## Competition split
 FATE-ARC-AGI-2: https://github.com/ivybe1337/FATE-ARC-AGI-2/commit/c410bf13a09bb899e6f8e3cabce7a3beedb6caeb

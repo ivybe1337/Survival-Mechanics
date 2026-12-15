@@ -19,6 +19,7 @@ The foundational result distinguishes predictive and residual admissibility stat
 
 # Reproducibility
 
+- [Full Lean 4.36 audit](verify/release-2026-12-15/fullaudit.tsv): 859 theorem declarations including generated auxiliaries (455 stated theorems and lemmas); standard axioms only. [Build log](verify/release-2026-12-15/build.log): 6462 jobs, successful build.
 - [Targeted Lean 4.36 audit](verify/release-2026-12-14/target-audit.tsv): 96 theorem declarations, including generated auxiliaries; standard axioms only.
 - [Targeted build log](verify/release-2026-12-14/target-build.log): 6,381 jobs, successful build.
 - [R9 mandatory-feasibility receipt](verify/release-2026-12-14/r9_mandatory_feasibility.json): 7,774 families, 15,548 certificates, 33,816 admissions, 64,387 diamonds.
